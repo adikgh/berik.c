@@ -4,6 +4,7 @@
 		['/cafe/', w('Кафеге'), 'cafe'],
 		['/courier/', w('Доставкаға'), 'courier'],
 		['/app/', w('Программа'), 'app'],
+		['/mobile/', w('Телефон касса'), 'mobile'],
 		['/price/', w('Тарифтер'), 'price'],
 		['/contacts/', w('Байланыс'), 'contacts'],
 	];

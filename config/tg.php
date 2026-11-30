@@ -35,6 +35,7 @@ function tg_lead($d, $st, $r = null) {
 		. '👤 ' . $h($d['name']) . "\n"
 		. '📞 ' . $h($ph) . ' · <a href="https://wa.me/7' . $h($p) . '">WhatsApp</a>' . "\n"
 		. '💳 Тариф: ' . $h(ucfirst($d['plan'])) . "\n";
+	if (@$d['src'] === 'mobile') $t .= '📱 Телефондағы касса бетінен' . "\n";
 	if ($d['code'] !== '') $t .= '🎁 Шақыру коды: ' . $h($d['code']) . "\n";
 	if (is_array($r)) $t .= "\n" . 'Компания №' . (int)$r['cid'] . ' · касса коды ' . $h($r['code']) . ' · сынақ ' . $h($r['until']) . " дейін\n";
 	if ($st == 'fail' && is_string($r)) $t .= "\nҚате: " . $h($r) . "\n";

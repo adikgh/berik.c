@@ -34,6 +34,7 @@ class reg {
 			'type' => in_array(@$p['type'], self::$types, true) ? $p['type'] : 'other',
 			'plan' => in_array(@$p['plan'], ['free', 'start', 'pro', 'max'], true) ? $p['plan'] : 'free',
 			'code' => substr(preg_replace('/[^a-z0-9_]/', '', strtolower((string)@$p['code'])), 0, 40),
+			'src' => @$p['src'] === 'mobile' ? 'mobile' : '',
 		];
 		if ($d['company'] === '') return ['msg' => w('Компания атауын жазыңыз'), 'field' => 'company'];
 		if ($d['city'] === '') return ['msg' => w('Қаланы жазыңыз'), 'field' => 'city'];
