@@ -8,6 +8,7 @@
 	include ROOT.'/block/head.php';
 	include ROOT.'/block/header.php';
 	$plan = in_array(@$_GET['plan'], ['free', 'start', 'pro', 'max'], true) ? $_GET['plan'] : 'free';
+	$from = @$_GET['from'] === 'mobile' ? 'mobile' : '';
 	$code = substr(preg_replace('/[^a-z0-9_]/', '', strtolower((string)@$_GET['code'])), 0, 40);
 	$types = ['fast' => w('Фастфуд'), 'delivery' => w('Доставка'), 'cafe' => w('Кафе, асхана'), 'coffee' => w('Кофейня'), 'other' => w('Басқа')];
 	$T = [
@@ -63,6 +64,7 @@
 						</label>
 						<label class="fld"><span><?=we('Шақыру коды')?> <small>· <?=we('бар болса')?></small></span><input name="code" type="text" maxlength="40" autocomplete="off" value="<?=e($code)?>" placeholder="aidos"></label>
 					</div>
+					<? if ($from): ?><input type="hidden" name="src" value="<?=$from?>"><? endif ?>
 					<label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 					<label class="agree"><input type="checkbox" name="agree" value="1" checked><span><?=we('Деректерімді BERIK POS жүйесінде сақтауға келісемін')?></span></label>
 					<button class="btn btn_lg btn_full" type="submit"><span><?=we('Компанияны ашу')?></span><?=icon('arrow')?></button>
