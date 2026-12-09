@@ -262,6 +262,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Ішкі беттер */
 .ph { padding: 64px 0 32px; }
 .ph_in { max-width: 760px; }
+.ph_tag { margin-bottom: 16px; }
 .crumb { display: flex; gap: 8px; color: var(--t3); font-size: 14px; margin-bottom: 20px; }
 .crumb a:hover { color: var(--t1); }
 .ph h1 { font-size: clamp(30px, 2.8vw, 40px); letter-spacing: -.6px; line-height: 1.14; }
