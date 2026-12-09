@@ -732,3 +732,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mp_grid .on b { padding-right: 18px; }
 @media (max-width: 860px) { .ph_mob { grid-template-columns: 1fr; } .mp_w .mp_o { left: -20px; width: 100px; } .mp_rc { right: -8px; } }
 @media (max-width: 600px) { .mp { width: 220px; border-radius: 36px; } .mp_scr { border-radius: 28px; } .mp_rc { width: 130px; } .ph_split .mp_w .mp_o { width: 84px; max-height: none; } }
+
+/* ---------- кафе: үстелдер торы (2026-12-09) ---------- */
+.tbls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tbls > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; border-radius: 12px; background: var(--pill); color: var(--t2); }
+.tbls > div b { font-weight: 600; font-size: 18px; color: var(--t1); }
+.tbls > div small { font-size: 12px; }
+.tbls .busy { background: #fbf0d4; color: #8a5a10; box-shadow: inset 0 0 0 1px #f0dca8; }
+@media (max-width: 600px) { .tbls > div { min-height: 52px; } }
