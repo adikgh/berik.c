@@ -51,30 +51,40 @@
 	}
 
 	// ---------- тарифтер ----------
+	// Бағалар мен тарифтер config/tariffs.json-да: тариф өзгерсе, тек сол файлды түзетесіз.
 	// Тариф аты базадағы company_tariff.name-мен бірдей (Start / Pro / Max): тіркелгенде сынақ осы тарифпен ашылады.
-	// mods: config/modules бойынша кодтар. Free (сынақ) — бәрі ашық.
-	$plans = [
-		['key' => 'free', 'name' => 'Free', 'price' => '0', 'usd' => '0', 'per' => wf('%d күн', $s['trial']),
-			'for' => w('Бәрін тегін көріп шығыңыз'),
-			'items' => [w('Барлық модуль ашық'), w('Карта керек емес'), w('Мәзірді енгізуге көмектесеміз')]],
-		['key' => 'start', 'name' => 'Start', 'price' => '9 990', 'usd' => '19', 'per' => w('айына'),
-			'for' => w('Бір кассалы шағын кафе'),
-			'items' => [w('Касса және ауысым'), w('Админ, мәзір, есептер'), w('Раздача және курьер'), w('QR мәзір, онлайн тапсырыс')]],
-		['key' => 'pro', 'name' => 'Pro', 'price' => '29 990', 'usd' => '49', 'per' => w('айына'), 'top' => true,
-			'for' => w('Доставкасы бар кафе'),
-			'items' => [w('Start-тағының бәрі'), w('Кухня экраны'), w('Склад, накладной, өзіндік құн'), w('ОПиУ, РНП, ABC анализ'), w('Акциялар мен кэшбэк'), w('Офлайн касса (Windows)')]],
-		['key' => 'max', 'name' => 'Max', 'price' => '59 990', 'usd' => '99', 'per' => w('айына'),
-			'for' => w('Бірнеше филиал, желі'),
-			'items' => [w('Pro-дағының бәрі'), w('Бірнеше филиал бір жерде'), w('ЖИ: накладной мен мәзірді фотодан енгізу'), w('Агрегаторлар (кезекте)'), w('Жеке баптау және оқыту')]],
-	];
+	// Мәтіндер JSON-да қазақша, мұнда w() арқылы аударылады.
+	function json_conf($f) {
+		$d = json_decode((string)@file_get_contents(ROOT.'/config/'.$f), true);
+		return is_array($d) ? $d : [];
+	}
+	function money($n) { return number_format((float)$n, 0, '', ' '); }
+
+	$T = json_conf('tariffs.json');
+	$plans = [];
+	foreach ((array)@$T['plans'] as $p) {
+		$plans[] = [
+			'key'   => $p['key'],
+			'name'  => $p['name'],
+			'price' => money($p['price']),
+			'usd'   => (string)(int)$p['usd'],
+			'per'   => $p['per'] === 'trial' ? wf('%d күн', $s['trial']) : w('айына'),
+			'top'   => !empty($p['top']),
+			'for'   => w($p['for']),
+			'items' => array_map('w', (array)$p['items']),
+		];
+	}
 	// Тарифтер бетіндегі салыстыру: модуль → қай тарифтен бастап
-	$mods = [
-		['pos', w('Касса'), 'start'], ['adm', w('Админ және есептер'), 'start'], ['dst', w('Раздача'), 'start'],
-		['dlv', w('Курьер қосымшасы'), 'start'], ['online', w('QR мәзір, онлайн тапсырыс'), 'start'],
-		['ktc', w('Кухня экраны'), 'pro'], ['stock', w('Склад және накладной'), 'pro'], ['fin', w('ОПиУ, РНП, ABC анализ'), 'pro'],
-		['mkt', w('Акциялар мен кэшбэк'), 'pro'], ['offline', w('Офлайн касса (Windows)'), 'pro'],
-		['ai', w('ЖИ көмекшісі'), 'max'], ['net', w('Филиалдар желісі'), 'max'], ['agg', w('Яндекс Еда, Glovo, Wolt'), 'max'],
-	];
+	$mods = [];
+	foreach ((array)@$T['modules'] as $m) $mods[] = [$m['code'], w($m['name']), $m['from']];
+
+	// «Не жаңа»: config/news.json, жаңасы басында
+	function news_list($n = 10) {
+		$r = [];
+		foreach (array_slice((array)@json_conf('news.json')['items'], 0, $n) as $i)
+			$r[] = [date('d.m', strtotime($i['date'])), w($i['title']), w($i['text']), (string)@$i['link']];
+		return $r;
+	}
 
 	$wa_link = 'https://wa.me/'.$s['wa'].'?text='.rawurlencode(w('Сәлеметсіз бе! BERIK POS туралы білгім келеді.'));
 	$v = @filemtime(__DIR__.'/assets/css/site.css').'-'.@filemtime(__DIR__.'/assets/js/site.js');
