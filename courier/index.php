@@ -14,6 +14,7 @@
 	<div class="wrap ph_split">
 		<div>
 			<div class="crumb rv"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Доставкаға')?></span></div>
+			<div class="tag rv ph_tag"><span class="dot"></span><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></div>
 			<h1 class="rv"><?=we('Курьер тапсырысты телефоннан көреді, сіз ақшаны көресіз')?></h1>
 			<p class="lead rv"><?=we('Мекенжай, клиент нөмірі, төлем түрі курьердің телефонында. Күн соңында кім неше тапсырыс жеткізгені және кассаға қанша тапсыратыны дайын тұрады.')?></p>
 			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_soft" href="#report"><?=we('Күндік есеп')?></a></div>

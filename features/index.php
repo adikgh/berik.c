@@ -57,8 +57,10 @@
 	<div class="wrap">
 		<div class="crumb rv"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Мүмкіндіктер')?></span></div>
 		<div class="ph_in">
+			<div class="tag rv ph_tag"><span class="dot"></span><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></div>
 			<h1 class="rv"><?=we('Кафе жұмысының әр бөлігіне бір модуль')?></h1>
 			<p class="lead rv"><?=wf('Барлық модуль бір базада жұмыс істейді. Тегін сынақта %d күн бәрі ашық, сосын керек тарифті таңдайсыз.', $s['trial'])?></p>
+			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_soft" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?>WhatsApp</a></div>
 		</div>
 	</div>
 </section>
