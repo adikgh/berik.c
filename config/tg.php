@@ -37,6 +37,9 @@ function tg_lead($d, $st, $r = null) {
 		. '💳 Тариф: ' . $h(ucfirst($d['plan'])) . "\n";
 	if (@$d['src'] === 'mobile') $t .= '📱 Телефондағы касса бетінен' . "\n";
 	if ($d['code'] !== '') $t .= '🎁 Шақыру коды: ' . $h($d['code']) . "\n";
+	// Жарнамадан келсе: utm_source / medium / campaign / content (site.js cookie-ге жазады)
+	$src = array_values(array_filter(explode('|', (string)@$_COOKIE['src']), 'strlen'));
+	if ($src) $t .= '📣 Келген жері: ' . $h(implode(' · ', array_slice($src, 0, 4))) . "\n";
 	if (is_array($r)) $t .= "\n" . 'Компания №' . (int)$r['cid'] . ' · касса коды ' . $h($r['code']) . ' · сынақ ' . $h($r['until']) . " дейін\n";
 	if ($st == 'fail' && is_string($r)) $t .= "\nҚате: " . $h($r) . "\n";
 	$t .= "\n🌐 " . $h(strtoupper($GLOBALS['lang'] ?? 'kz')) . ' · ' . date('d.m.Y H:i');

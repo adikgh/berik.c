@@ -3,6 +3,31 @@
 	root.classList.add('js');
 	var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	// Жарнама: оқиғаны Meta Pixel, Метрика, GA4-ке жібереді (қосылғандарына ғана)
+	function track(ev, p) {
+		try {
+			if (window.fbq) fbq('track', ev, p || {});
+			if (window.ym && window.YM_ID) ym(window.YM_ID, 'reachGoal', ev);
+			if (window.gtag) gtag('event', ev);
+		} catch (e) {}
+	}
+	window.track = track;
+
+	// Келген жері: utm_* не fbclid болса 30 күнге cookie-ге жазамыз, тіркелу заявкасымен Telegram-ға барады
+	(function () {
+		var q = new URLSearchParams(location.search), v = [];
+		['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { v.push((q.get(k) || '').replace(/[|;]/g, ' ').slice(0, 60)); });
+		if (!v.join('') && q.get('fbclid')) v[0] = 'facebook';
+		if (!v.join('') && d.referrer && d.referrer.indexOf(location.host) < 0) { var m = d.referrer.match(/^https?:\/\/(?:www\.|l\.|lm\.|m\.)?([^\/]+)/); if (m) v[0] = m[1].slice(0, 60); }
+		if (v.join('')) d.cookie = 'src=' + encodeURIComponent(v.join('|')) + ';path=/;max-age=' + 86400 * 30 + ';samesite=lax';
+	})();
+
+	// WhatsApp-қа басу = Contact
+	d.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+		if (a) track('Contact');
+	});
+
 	// Шапка көлеңкесі
 	var hd = d.querySelector('.hd');
 	function onSc() { if (hd) hd.classList.toggle('is_sc', window.scrollY > 8); }
@@ -137,6 +162,7 @@
 		x.send(data);
 	}
 	function done(r) {
+		track('CompleteRegistration', { content_name: form.plan.value });
 		var b = d.getElementById('suDone');
 		b.querySelector('[data-f=company]').textContent = r.company;
 		b.querySelector('[data-f=phone]').textContent = r.phone;
@@ -165,6 +191,7 @@
 		post('/signup/get.php?reg', new URLSearchParams(new FormData(form)).toString(), function (r) {
 			btn.disabled = false; btn.querySelector('span').textContent = T.go;
 			if (r.ok && r.st === 'code') {
+				track('Lead');
 				d.getElementById('suPh').textContent = r.phone;
 				if (r.test) d.getElementById('suTest').textContent = T.test + ' ' + r.test;
 				step('2'); setTimeout(function () { var c = d.querySelector('.code_in input'); if (c) c.focus(); }, 300);

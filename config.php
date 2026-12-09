@@ -12,6 +12,10 @@
 		'ig'       => '',                   // Instagram логин
 		'email'    => '',
 		'trial'    => 14,                   // тегін күндер саны
+		// Жарнама аналитикасы. ID бос болса, код шықпайды (тек live-та қосылады).
+		'fb_pixel' => '',                   // Meta Pixel ID (Events Manager → Data sources), мысалы 1234567890123456
+		'ym'       => '',                   // Яндекс Метрика счетчик нөмірі
+		'ga'       => '',                   // Google Analytics 4, мысалы G-XXXXXXXXXX
 	];
 
 	// Live (*.gprog.kz) пен локалдың сілтемелері
@@ -20,6 +24,7 @@
 	$s['pos'] = $is_live ? 'https://posb.gprog.kz' : 'http://pos.berik.c';
 	$s['dlv'] = $is_live ? 'https://dlvb.gprog.kz' : 'http://dlv.berik.c';
 	$s['login'] = $s['adm'];
+	$s['url'] = ($is_live ? 'https://' : 'http://').preg_replace('/[^a-z0-9.:-]/i', '', (string)@$_SERVER['HTTP_HOST']);
 
 	// ---------- тіл ----------
 	$langs = ['kz' => 'Қазақша', 'ru' => 'Русский', 'en' => 'English', 'uz' => 'Oʻzbekcha', 'ky' => 'Кыргызча'];
