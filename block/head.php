@@ -13,9 +13,14 @@
 	<meta property="og:site_name" content="BERIK POS">
 	<meta property="og:title" content="<?=e($page['og'] ?? $page['title'])?>">
 	<meta property="og:description" content="<?=e($page['desc'])?>">
-	<meta property="og:image" content="/assets/img/logo/og.jpg">
-	<? foreach ($langs as $lk => $ln): ?><link rel="alternate" hreflang="<?=['kz' => 'kk', 'ru' => 'ru', 'en' => 'en', 'uz' => 'uz', 'ky' => 'ky'][$lk]?>" href="?lang=<?=$lk?>">
+	<? $path = strtok((string)@$_SERVER['REQUEST_URI'], '?'); ?>
+	<meta property="og:url" content="<?=e($s['url'].$path)?>">
+	<meta property="og:image" content="<?=e($s['url'])?>/assets/img/logo/og.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="<?=e($s['url'].$path)?>">
+	<? foreach ($langs as $lk => $ln): ?><link rel="alternate" hreflang="<?=['kz' => 'kk', 'ru' => 'ru', 'en' => 'en', 'uz' => 'uz', 'ky' => 'ky'][$lk]?>" href="<?=e($s['url'].$path)?>?lang=<?=$lk?>">
 	<? endforeach ?>
+	<? include __DIR__.'/track.php' ?>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
