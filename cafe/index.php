@@ -3,7 +3,7 @@
 	$page = [
 		'id'    => 'cafe',
 		'title' => w('Кафеге | BERIK POS'),
-		'desc'  => wf('Кафеге арналған касса: зал, өзімен алу, жеткізу, кухня экраны, өзіндік құн, склад және ауысым есебі. %d күн тегін.', $s['trial']),
+		'desc'  => wf('Кафеге арналған касса: зал мен үстелдер, сервис пайызы, өзімен алу, жеткізу, кухня экраны, өзіндік құн, склад және ауысым есебі. %d күн тегін.', $s['trial']),
 	];
 	$cta_h = w('Кафеңізде бүгін көріп көріңіз');
 	include ROOT.'/block/head.php';
@@ -24,6 +24,30 @@
 
 <section class="sec">
 	<div class="wrap">
+		<div class="split split_r" id="hall">
+			<div class="split_t rv">
+				<span class="eyebrow"><?=we('Зал мен үстелдер')?></span>
+				<h2><?=we('Қай үстел бос, қайсысы күтіп отыр, бірден көрінеді')?></h2>
+				<p><?=we('Үстелдер торы кассада тұрады, ашық тапсырысы бар үстел сары түспен белгіленеді. Үстел нөмірі чекте, кухня экранында және Telegram хабарында шығады.')?></p>
+				<ul class="chk"><li><?=icon('check')?><?=we('Залдағы тапсырысқа сервис пайызы өзі қосылады')?></li><li><?=icon('check')?><?=we('Кассир сервисті бір басумен алып тастай алады')?></li><li><?=icon('check')?><?=we('Үстелдегі QR-дан келген тапсырыс үстелге өзі жазылады')?></li></ul>
+			</div>
+			<div class="box rv">
+				<div class="box_h"><b><?=we('Зал')?></b><small><?=we('3 үстел бос емес')?></small></div>
+				<div class="tbls">
+					<div><b>1</b></div>
+					<div class="busy"><b>2</b><small>8 400 ₸</small></div>
+					<div><b>3</b></div>
+					<div class="busy"><b>4</b><small>12 900 ₸</small></div>
+					<div><b>5</b></div>
+					<div><b>6</b></div>
+					<div class="busy"><b>7</b><small>5 300 ₸</small></div>
+					<div><b>8</b></div>
+				</div>
+				<div class="rows" style="margin-top:8px"><div><span><?=we('4-үстел')?></span><b>12 900 ₸</b></div><div><span><?=we('Қызмет көрсету')?> · 10%</span><b>1 290 ₸</b></div><div class="tot"><span><?=we('Төлеуге')?></span><b>14 190 ₸</b></div></div>
+				<p class="note"><?=we('Мысал. Сервис пайызын өзіңіз белгілейсіз')?></p>
+			</div>
+		</div>
+
 		<div class="split">
 			<div class="split_t rv">
 				<span class="eyebrow"><?=we('Кухня экраны')?></span>
