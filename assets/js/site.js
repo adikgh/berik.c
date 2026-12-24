@@ -41,6 +41,18 @@
 		nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
 	}
 
+	// Мәзірдегі топтар (Кімге, Касса): басқанда ашылады, сыртын басса не Esc жабылады
+	var grs = d.querySelectorAll('.nav_g');
+	function closeG(ex) { grs.forEach(function (g) { if (g !== ex) { g.classList.remove('open'); g.querySelector('button').setAttribute('aria-expanded', 'false'); } }); }
+	grs.forEach(function (g) {
+		var b = g.querySelector('button');
+		b.addEventListener('click', function (e) { e.stopPropagation(); closeG(g); var o = !g.classList.contains('open'); g.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+	});
+	if (grs.length) {
+		d.addEventListener('click', function () { closeG(); });
+		d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeG(); });
+	}
+
 	// Тіл мәзірі
 	var lng = d.getElementById('lng');
 	if (lng) {
@@ -79,48 +91,74 @@
 		requestAnimationFrame(f);
 	}
 
-	// Hero: ноутбук ашылады (жүктелгенде), скроллда заттар сәл көтеріледі
-	var sc = d.getElementById('scene');
-	if (sc) {
-		if (!reduce) {
-			sc.style.setProperty('--open', 0);
-			sc.querySelectorAll('.bars i').forEach(function (b) { b.style.setProperty('--grow', 0); });
-			var t0 = null;
-			var open = function (t) {
-				if (!t0) t0 = t;
-				var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
-				sc.style.setProperty('--open', e.toFixed(4));
-				if (k < 1) requestAnimationFrame(open);
-				else {
-					sc.querySelectorAll('.bars i').forEach(function (b) { b.style.setProperty('--grow', 1); });
-					sc.querySelectorAll('.num[data-to]').forEach(tween);
-				}
-			};
-			setTimeout(function () { requestAnimationFrame(open); }, 250);
-			var tick = false;
-			var lift = function () {
-				tick = false;
-				var r = sc.getBoundingClientRect();
-				var p = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height)));
-				sc.style.setProperty('--lift', (p * 60).toFixed(1));
-			};
-			window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(lift); } }, { passive: true });
+	// Басты сахна: №248 бес экраннан өтеді. Көрінгенде бір рет өзі ойнайды, басса не меңзер кірсе тоқтайды.
+	var stg = d.getElementById('stage');
+	if (stg) {
+		var tabs = [].slice.call(stg.querySelectorAll('[role=tab]')), pans = [].slice.call(stg.querySelectorAll('.st_p')), cur = 0, timer = null;
+		var show = function (i) {
+			cur = i;
+			tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; t.classList.toggle('past', j < i); });
+			pans.forEach(function (p, j) { p.classList.toggle('on', j === i); });
+			var bar = tabs[0].parentNode, t = tabs[i];
+			if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+		};
+		var stop = function () { clearInterval(timer); timer = null; stg.setAttribute('data-stop', '1'); };
+		tabs.forEach(function (t, i) {
+			t.addEventListener('click', function () { stop(); show(i); });
+			t.addEventListener('keydown', function (e) {
+				var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+				if (n < 0 || n >= tabs.length) return;
+				e.preventDefault(); stop(); show(n); tabs[n].focus();
+			});
+		});
+		stg.addEventListener('pointerenter', stop);
+		stg.addEventListener('focusin', stop);
+		if ('IntersectionObserver' in window && !reduce) {
+			var sio = new IntersectionObserver(function (es) {
+				if (!es[0].isIntersecting || timer || stg.getAttribute('data-stop')) return;
+				sio.disconnect();
+				timer = setInterval(function () { if (cur < tabs.length - 1) show(cur + 1); else { stop(); show(0); } }, 4000);
+			}, { threshold: 0.35 });
+			sio.observe(stg);
 		}
 	}
 
-	// Тапсырыстың жолы: экран ортасындағы қадам белсенді болады
-	var steps = d.querySelectorAll('.story_s'), objs = d.querySelectorAll('.story_o'), lbl = d.getElementById('storyStep');
-	if (steps.length && 'IntersectionObserver' in window) {
-		var so = new IntersectionObserver(function (es) {
-			es.forEach(function (en) {
-				if (!en.isIntersecting) return;
-				var i = en.target.getAttribute('data-i');
-				steps.forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-i') === i); });
-				objs.forEach(function (o) { o.classList.toggle('on', o.getAttribute('data-i') === i); });
-				if (lbl) lbl.textContent = en.target.getAttribute('data-t');
+	// Тарифтер: мерзім таңдалса, сыйлық аймен бірге айына қанша шығатынын есептейді
+	var pl = d.getElementById('plans');
+	if (pl) {
+		var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₸'; };
+		var notes = [].map.call(pl.querySelectorAll('.plan_n'), function (x) { return x.textContent; });
+		pl.querySelectorAll('.term button').forEach(function (b) {
+			b.addEventListener('click', function () {
+				var m = +b.getAttribute('data-m'), bn = +b.getAttribute('data-b');
+				pl.querySelectorAll('.term button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+				pl.querySelectorAll('.plan').forEach(function (c, i) {
+					var p = +c.querySelector('.plan_p').getAttribute('data-price');
+					c.querySelector('.plan_p b').textContent = (bn ? '≈ ' : '') + fmt(p * m / (m + bn));
+					c.querySelector('.plan_n').textContent = bn ? fmt(p * m) + ' · ' + b.getAttribute('data-n') : notes[i];
+				});
 			});
-		}, { rootMargin: '-45% 0px -45% 0px' });
-		steps.forEach(function (s) { so.observe(s); });
+		});
+	}
+
+	// Мүмкіндіктер: тарифке кірмейтін модульдер бозарады
+	var mods = d.getElementById('mods');
+	if (mods) {
+		var rank = { start: 1, pro: 2, max: 3 };
+		mods.querySelectorAll('.term button').forEach(function (b) {
+			b.addEventListener('click', function () {
+				mods.querySelectorAll('.term button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+				mods.querySelectorAll('.mod').forEach(function (m) { m.classList.toggle('off', rank[m.getAttribute('data-from')] > rank[b.getAttribute('data-plan')]); });
+			});
+		});
+		if ('IntersectionObserver' in window) {
+			var mio = new IntersectionObserver(function (es) {
+				es.forEach(function (en) {
+					if (en.isIntersecting) mods.querySelectorAll('.mods_s nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+				});
+			}, { rootMargin: '-25% 0px -65% 0px' });
+			mods.querySelectorAll('.mod_g').forEach(function (g) { mio.observe(g); });
+		}
 	}
 
 	// Ішкі беттердегі графиктер мен сандар көрінгенде
@@ -148,7 +186,26 @@
 	var T = window.SU_T || {};
 	var msg = d.getElementById('suMsg'), btn = form.querySelector('button[type=submit]');
 	if (form.code && !form.code.value) form.code.value = savedCode();
-	if (window.jQuery && jQuery.fn.mask) jQuery(form.phone).mask('8 (700) 000-00-00');
+	// Телефон: +7 700…, 8 700…, 7700…, 700… қалай жазса да (автотолтыру да) 8 (700) 000-00-00 болады
+	var ph = form.phone, phOld = '';
+	function phDig(v) {
+		var x = v.replace(/\D/g, '');
+		if (/^\s*\+7/.test(v) || x.charAt(0) === '8') x = x.slice(1);
+		if (x.length > 10 && /^[78]/.test(x)) x = x.slice(1);
+		return x.slice(0, 10);
+	}
+	function phFmt() {
+		var v = ph.value, end = ph.selectionStart === v.length, x = phDig(v), del = v.length < phOld.length;
+		if (v === '+') return;
+		var o = x ? '8 (' + x.slice(0, 3) + (x.length > 3 ? ') ' + x.slice(3, 6) : '') + (x.length > 6 ? '-' + x.slice(6, 8) : '') + (x.length > 8 ? '-' + x.slice(8) : '') : (!del && /\d/.test(v) ? '8 (' : '');
+		var left = v.slice(0, ph.selectionStart).replace(/\D/g, '').length, i = 0;
+		ph.value = phOld = o;
+		if (end || d.activeElement !== ph) return;
+		while (i < o.length && left > 0) { if (/\d/.test(o.charAt(i))) left--; i++; }
+		ph.setSelectionRange(i, i);
+	}
+	ph.addEventListener('input', phFmt);
+	ph.addEventListener('change', phFmt);
 	form.querySelectorAll('input, select').forEach(function (i) { i.addEventListener('input', function () { i.classList.remove('err'); msg.textContent = ''; }); });
 	var pwb = form.querySelector('.pw button');
 	if (pwb) pwb.addEventListener('click', function () { var p = form.password; p.type = p.type === 'password' ? 'text' : 'password'; pwb.textContent = p.type === 'password' ? T.show : T.hide; });

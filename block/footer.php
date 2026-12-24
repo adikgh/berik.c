@@ -27,8 +27,6 @@
 
 <a class="wa_fab" href="<?=e($wa_link)?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?=icon('wa')?></a>
 
-<script src="/assets/pl/jquery.min.js"></script>
-<script src="/assets/pl/jquery.mask.min.js"></script>
 <script>window.LANG = <?=json_encode($lang)?>;</script>
 <script src="/assets/js/site.js?v=<?=$v?>"></script>
 </body>

@@ -14,26 +14,24 @@
 	<div class="wrap">
 		<div class="crumb rv"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Тарифтер')?></span></div>
 		<div class="ph_in">
-			<div class="tag rv ph_tag"><span class="dot"></span><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></div>
 			<h1 class="rv"><?=we('Кафеңіздің көлеміне қарай тариф')?></h1>
 			<p class="lead rv"><?=wf('Тіркелгенде %d күн бойы барлық модуль тегін ашылады. Сосын керек тарифті таңдап, Kaspi арқылы төлейсіз.', $s['trial'])?></p>
-			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_soft" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?>WhatsApp</a></div>
-		</div>
+					</div>
 	</div>
 </section>
 
-<section class="sec" style="padding-top:32px">
+<section class="sec sec_t0">
 	<div class="wrap">
 		<? include ROOT.'/block/plans.php' ?>
 	</div>
 </section>
 
 <section class="sec sec_soft">
-	<div class="wrap">
-		<div class="sec_h rv"><h2><?=we('Модульдерді салыстыру')?></h2><p><?=we('Әр тариф алдыңғысының бәрін қамтиды')?></p></div>
-		<div class="cmp_w rv">
+	<div class="wrap side">
+		<div class="sh rv"><h2><?=we('Модульдерді салыстыру')?></h2><p><?=we('Әр тариф алдыңғысының бәрін қамтиды')?></p></div>
+		<div><div class="cmp_w rv">
 			<table class="cmp">
-				<thead><tr><th><?=we('Модуль')?></th><th>Start<small>9 990 ₸</small></th><th class="col_top">Pro<small>29 990 ₸</small></th><th>Max<small>59 990 ₸</small></th></tr></thead>
+				<thead><tr><th><?=we('Модуль')?></th><? foreach ($plans as $p): if (!isset($ord[$p['key']])) continue; ?><th class="<?=$p['key'] == 'pro' ? 'col_top' : ''?>"><?=e($p['name'])?><small><?=e($p['price'])?> ₸</small></th><? endforeach ?></tr></thead>
 				<tbody>
 				<? foreach ($mods as $m): ?>
 				<tr><td><?=e($m[1])?></td>
@@ -43,13 +41,13 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="note" style="text-align:center"><?=we('Касса, филиал, тағам және ай сайынғы тапсырыс лимиттері тарифке байланысты. Нақтысын тіркелгеннен кейін «Оплата» бетінде көресіз.')?></p>
+		<p class="note"><?=we('Касса, филиал, тағам және ай сайынғы тапсырыс лимиттері тарифке байланысты. Нақтысын тіркелгеннен кейін «Оплата» бетінде көресіз.')?></p></div>
 	</div>
 </section>
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec_h rv"><h2><?=we('Ұзақ мерзімге сыйлық айлар')?></h2><p><?=we('Жеңілдік емес, қосымша тегін ай')?></p></div>
+		<div class="sh rv"><h2><?=we('Ұзақ мерзімге сыйлық айлар')?></h2><p><?=we('Жеңілдік емес, қосымша тегін ай')?></p></div>
 		<div class="bonus">
 			<div class="rv"><b>6 <?=we('ай')?> <em>+1</em></b><p><?=we('6 айға төлесеңіз, 7 ай қолданасыз')?></p></div>
 			<div class="rv"><b>12 <?=we('ай')?> <em>+2</em></b><p><?=we('12 айға төлесеңіз, 14 ай қолданасыз')?></p></div>
@@ -59,8 +57,8 @@
 </section>
 
 <section class="sec sec_soft">
-	<div class="wrap wrap_n">
-		<div class="sec_h rv"><h2><?=we('Төлем туралы')?></h2></div>
+	<div class="wrap side">
+		<div class="sh rv"><h2><?=we('Төлем туралы')?></h2></div>
 		<div class="faq rv">
 			<details><summary><?=we('Қалай төлеймін?')?><?=icon('down')?></summary><p><?=we('Админдегі «Оплата» бетінде Kaspi QR бар. Төлеп, чекті WhatsApp-қа жібересіз, мерзім ұзартылады.')?></p></details>
 			<details><summary><?=we('Тарифті кейін ауыстыруға бола ма?')?><?=icon('down')?></summary><p><?=we('Иә, кез келген уақытта. Жаңа тариф келесі төлемнен бастап қолданылады.')?></p></details>

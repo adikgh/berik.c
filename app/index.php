@@ -8,6 +8,7 @@
 		'title' => w('Windows-қа арналған касса программасы | BERIK POS'),
 		'desc'  => w('BERIK POS касса программасы Windows 7, 8, 10, 11-ге: интернетсіз сатады, чекті диалогсыз басады, кухня чегін бөлек принтерге жібереді, өзі жаңарады.'),
 	];
+	$cta_o = 'printer';
 	$cta_h = w('Программаны сынақ кезінде тегін қолданыңыз');
 	include ROOT.'/block/head.php';
 	include ROOT.'/block/header.php';
@@ -21,21 +22,21 @@
 			<p class="lead rv"><?=we('Windows-қа орнатылатын касса программасы. Тапсырыс компьютердің өзінде сақталады, интернет болса бірден серверге кетеді, болмаса қосылғанда өзі жібереді.')?></p>
 			<div class="hero_btn rv">
 				<a class="btn btn_lg" href="/app/dl.php" rel="nofollow"><?=icon('dl')?><?=we('Жүктеу')?></a>
-				<a class="btn btn_lg btn_soft" href="#setup"><?=we('Қалай орнатылады')?></a>
+				<a class="btn btn_lg btn_line" href="#setup"><?=we('Қалай орнатылады')?></a>
 			</div>
 			<p class="dl_meta rv"><span class="tk"><?=e($pw_meta)?></span><?=we('Windows 7 SP1, 8, 10, 11 · Pro тарифінде, сынақ кезінде тегін')?></p>
 		</div>
-		<div class="rv"><? include ROOT.'/block/win.php' ?></div>
+		<div class="vis vis_win rv"><? include ROOT.'/block/win.php' ?></div>
 	</div>
 </section>
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec_h rv">
+		<div class="sh rv">
 			<h2><?=we('Браузердегі кассадан не айырмашылығы бар')?></h2>
 			<p><?=we('Касса сол, мәзір де сол. Программа оған интернетсіз жұмыс пен принтерді қосады')?></p>
 		</div>
-		<div class="feat feat3">
+		<div class="fl">
 			<? foreach ([
 				['wifi', w('Интернетсіз сатады'), w('Касса компьютердің өзінде жұмыс істейді. Байланыс үзілсе, тапсырыс пен ауысым жоғалмайды.')],
 				['sync', w('Өзі синхрондайды'), w('Интернет болса әр минут сайын тапсырыстарды жібереді, мәзір мен баптауды алады.')],
@@ -47,7 +48,7 @@
 				['store', w('Ортақ заказ нөмірі'), w('Бірнеше компьютер мен точка бір нөмірлеумен не әрқайсысы өз нөмірімен сатады. Таңдау программа мәзірінде.')],
 				['clock', w('Ескі компьютерде де'), w('Windows 7 пен 8-ге керектің бәрі программаның ішінде. Чек ескі принтер драйверлерінен де шығады.')],
 			] as $f): ?>
-			<div class="ft rv"><span class="ft_i"><?=icon($f[0])?></span><h3><?=e($f[1])?></h3><p><?=e($f[2])?></p></div>
+			<div class="fi rv"><h3><?=icon($f[0])?><?=e($f[1])?></h3><p><?=e($f[2])?></p></div>
 			<? endforeach ?>
 		</div>
 	</div>
@@ -57,7 +58,6 @@
 	<div class="wrap">
 		<div class="split">
 			<div class="split_t rv">
-				<span class="eyebrow"><?=we('Офлайн режим')?></span>
 				<h2><?=we('Интернет жоқта не істейді, не істемейді')?></h2>
 				<p><?=we('Кассаға керектің бәрі компьютерде тұрады. Клиент базасы мен кэшбэк қауіпсіздік үшін тек серверде, сондықтан олар интернет келгенде ғана көрінеді.')?></p>
 			</div>
@@ -77,23 +77,23 @@
 
 <section class="sec" id="setup">
 	<div class="wrap">
-		<div class="sec_h rv">
+		<div class="sh rv">
 			<h2><?=we('Орнату 5 минут')?></h2>
 			<p><?=we('Компания коды тіркелгенде беріледі, админде де тұрады')?></p>
 		</div>
-		<ol class="steps">
-			<li class="rv"><span class="tk">01</span><b><?=we('Жүктейсіз')?></b><small><?=we('Соңғы нұсқа осы беттен')?></small></li>
-			<li class="rv"><span class="tk">02</span><b><?=we('Орнатасыз')?></b><small><?=we('Әрі қарай, әрі қарай, дайын')?></small></li>
-			<li class="rv"><span class="tk">03</span><b><?=we('Компания кодын жазасыз')?></b><small><?=we('Бір рет, программа компьютерді есте сақтайды')?></small></li>
-			<li class="rv"><span class="tk">04</span><b><?=we('PIN-мен кіресіз')?></b><small><?=we('Кассир өз PIN кодымен ауысым ашады')?></small></li>
+		<ol class="steps steps_r">
+			<li class="rv"><b><?=we('Жүктейсіз')?></b><small><?=we('Соңғы нұсқа осы беттен')?></small></li>
+			<li class="rv"><b><?=we('Орнатасыз')?></b><small><?=we('Әрі қарай, әрі қарай, дайын')?></small></li>
+			<li class="rv"><b><?=we('Компания кодын жазасыз')?></b><small><?=we('Бір рет, программа компьютерді есте сақтайды')?></small></li>
+			<li class="rv"><b><?=we('PIN-мен кіресіз')?></b><small><?=we('Кассир өз PIN кодымен ауысым ашады')?></small></li>
 		</ol>
-		<div class="more rv"><a class="btn btn_lg" href="/app/dl.php" rel="nofollow"><?=icon('dl')?><?=we('Жүктеу')?></a></div>
+		<div class="more"><a class="btn btn_lg" href="/app/dl.php" rel="nofollow"><?=icon('dl')?><?=we('Жүктеу')?></a></div>
 	</div>
 </section>
 
 <section class="sec sec_soft">
-	<div class="wrap wrap_n">
-		<div class="sec_h rv"><h2><?=we('Сұрақтар')?></h2></div>
+	<div class="wrap side">
+		<div class="sh rv"><h2><?=we('Сұрақтар')?></h2></div>
 		<div class="faq rv">
 			<details><summary><?=we('Қандай компьютер керек?')?><?=icon('down')?></summary><p><?=we('Windows 7 SP1, 8, 10 не 11 орнатылған кез келген компьютер не моноблок, 32 және 64 бит. Чек принтері Windows-та орнатылған болса жетеді.')?></p></details>
 			<details><summary><?=we('Программа тегін бе?')?><?=icon('down')?></summary><p><?=wf('Программа Pro және Max тарифтерінде бар. Алғашқы %d күн барлық модуль тегін, программа да.', $s['trial'])?></p></details>
