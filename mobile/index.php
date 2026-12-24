@@ -36,7 +36,7 @@
 			<h2><?=we('Кімге ыңғайлы')?></h2>
 			<p><?=we('Кассаға орын да, ақша да аз болса, бар телефонның өзі жетеді')?></p>
 		</div>
-		<div class="feat">
+		<div class="feat feat4">
 			<? foreach ([
 				['cup', w('Кофейня мен шағын нүкте'), w('Сауда орталығындағы шағын нүкте, кофе-точка, шай үйі.')],
 				['bike', w('Тек доставка'), w('Залы жоқ кухня: тапсырысты телефоннан қабылдап, курьерге бересіз.')],
@@ -99,10 +99,10 @@
 			<p><?=we('Тіркелуден бірінші чекке дейін шамамен 15 минут')?></p>
 		</div>
 		<ol class="steps">
-			<li class="rv"><span class="tk">01</span><b><?=we('Тіркелесіз')?></b><small><?=we('Компания мен касса 2 минутта ашылады')?></small></li>
-			<li class="rv"><span class="tk">02</span><b><?=we('Мәзір енгізесіз')?></b><small><?=we('Тағам мен баға, қаласаңыз өзіміз енгіземіз')?></small></li>
-			<li class="rv"><span class="tk">03</span><b><?=we('Телефоннан ашасыз')?></b><small><?=we('Кассаның сілтемесін береміз, басты экранға қоясыз')?></small></li>
-			<li class="rv"><span class="tk">04</span><b><?=we('Сатасыз')?></b><small><?=we('PIN-мен кіріп, ауысым ашасыз')?></small></li>
+			<li class="rv"><span class="tk">1</span><b><?=we('Тіркелесіз')?></b><small><?=we('Компания мен касса 2 минутта ашылады')?></small></li>
+			<li class="rv"><span class="tk">2</span><b><?=we('Мәзір енгізесіз')?></b><small><?=we('Тағам мен баға, қаласаңыз өзіміз енгіземіз')?></small></li>
+			<li class="rv"><span class="tk">3</span><b><?=we('Телефоннан ашасыз')?></b><small><?=we('Кассаның сілтемесін береміз, басты экранға қоясыз')?></small></li>
+			<li class="rv"><span class="tk">4</span><b><?=we('Сатасыз')?></b><small><?=we('PIN-мен кіріп, ауысым ашасыз')?></small></li>
 		</ol>
 	</div>
 </section>
@@ -131,7 +131,7 @@
 </section>
 
 <section class="sec sec_soft">
-	<div class="wrap wrap_n">
+	<div class="wrap two">
 		<div class="sec_h rv"><h2><?=we('Сұрақтар')?></h2></div>
 		<div class="faq rv">
 			<details><summary><?=we('Қандай телефон керек?')?><?=icon('down')?></summary><p><?=we('Соңғы 4–5 жылда шыққан кез келген Android не iPhone. Касса Chrome не Safari браузерінде ашылады, қосымша жүктеу керек емес.')?></p></details>

@@ -79,48 +79,77 @@
 		requestAnimationFrame(f);
 	}
 
-	// Hero: ноутбук ашылады (жүктелгенде), скроллда заттар сәл көтеріледі
-	var sc = d.getElementById('scene');
-	if (sc) {
-		if (!reduce) {
-			sc.style.setProperty('--open', 0);
-			sc.querySelectorAll('.bars i').forEach(function (b) { b.style.setProperty('--grow', 0); });
-			var t0 = null;
-			var open = function (t) {
-				if (!t0) t0 = t;
-				var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
-				sc.style.setProperty('--open', e.toFixed(4));
-				if (k < 1) requestAnimationFrame(open);
-				else {
-					sc.querySelectorAll('.bars i').forEach(function (b) { b.style.setProperty('--grow', 1); });
-					sc.querySelectorAll('.num[data-to]').forEach(tween);
-				}
-			};
-			setTimeout(function () { requestAnimationFrame(open); }, 250);
-			var tick = false;
-			var lift = function () {
-				tick = false;
-				var r = sc.getBoundingClientRect();
-				var p = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height)));
-				sc.style.setProperty('--lift', (p * 60).toFixed(1));
-			};
-			window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(lift); } }, { passive: true });
+	// «Шешімдер» ашылмалы мәзірі
+	var ng = d.getElementById('navSol');
+	if (ng) {
+		var nb = ng.querySelector('.nav_b'), setG = function (o) { ng.classList.toggle('open', o); nb.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+		nb.addEventListener('click', function (e) { e.stopPropagation(); setG(!ng.classList.contains('open')); });
+		d.addEventListener('click', function (e) { if (!ng.contains(e.target)) setG(false); });
+		d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ng.classList.contains('open')) { setG(false); nb.focus(); } });
+	}
+
+	// Тапсырыстың жолы: қадамды басса экран ауысады. Блок көрінгенде бір рет өзі жүріп шығады, адам басса тоқтайды.
+	var fw = d.querySelector('.fw');
+	if (fw) {
+		var tabs = fw.querySelectorAll('[role=tab]'), pans = fw.querySelectorAll('.fw_p'), fst = d.getElementById('fwSt'), cur = 0, tm = null;
+		var show = function (n) {
+			cur = n;
+			tabs.forEach(function (b, i) { b.setAttribute('aria-selected', i === n ? 'true' : 'false'); b.tabIndex = i === n ? 0 : -1; b.parentNode.classList.toggle('on', i === n); });
+			pans.forEach(function (p, i) { p.classList.toggle('on', i === n); });
+			fst.textContent = tabs[n].getAttribute('data-st');
+		};
+		var stop = function () { clearInterval(tm); tm = null; };
+		tabs.forEach(function (b, i) {
+			b.addEventListener('click', function () { stop(); show(i); });
+			b.addEventListener('keydown', function (e) {
+				var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+				if (!k) return; e.preventDefault(); stop(); show((i + k + tabs.length) % tabs.length); tabs[cur].focus();
+			});
+		});
+		fw.addEventListener('pointerenter', stop);
+		if ('IntersectionObserver' in window && !reduce) {
+			var fo = new IntersectionObserver(function (es) {
+				if (!es[0].isIntersecting) return;
+				fo.disconnect();
+				tm = setInterval(function () { if (cur < tabs.length - 1) show(cur + 1); else stop(); }, 3200);
+			}, { threshold: 0.5 });
+			fo.observe(fw.querySelector('.fw_v'));
 		}
 	}
 
-	// Тапсырыстың жолы: экран ортасындағы қадам белсенді болады
-	var steps = d.querySelectorAll('.story_s'), objs = d.querySelectorAll('.story_o'), lbl = d.getElementById('storyStep');
-	if (steps.length && 'IntersectionObserver' in window) {
-		var so = new IntersectionObserver(function (es) {
-			es.forEach(function (en) {
-				if (!en.isIntersecting) return;
-				var i = en.target.getAttribute('data-i');
-				steps.forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-i') === i); });
-				objs.forEach(function (o) { o.classList.toggle('on', o.getAttribute('data-i') === i); });
-				if (lbl) lbl.textContent = en.target.getAttribute('data-t');
+	// Тариф мерзімі: сыйлық айлармен бірге айына қанша түсетіні
+	var per = d.getElementById('per');
+	if (per) {
+		var fmtN = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' '); };
+		per.addEventListener('click', function (e) {
+			var b = e.target.closest('button'); if (!b) return;
+			var m = +b.getAttribute('data-m'), all = m + +b.getAttribute('data-b');
+			per.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+			d.querySelectorAll('.plan[data-p]').forEach(function (p) {
+				var pr = +p.getAttribute('data-p'), s = p.querySelector('.plan_s');
+				p.querySelector('.plan_n').textContent = fmtN(pr * m / all);
+				s.textContent = m === 1 ? s.getAttribute('data-d') : s.getAttribute('data-t').replace('{a}', m).replace('{b}', all).replace('{s}', fmtN(pr * m));
 			});
-		}, { rootMargin: '-45% 0px -45% 0px' });
-		steps.forEach(function (s) { so.observe(s); });
+		});
+	}
+
+	// Телефондағы төменгі жолақ: бірінші экраннан өткенде шығады, соңғы шақыруда жасырылады
+	var mb = d.getElementById('mbar'), first = d.querySelector('main > section'), last = d.getElementById('start');
+	if (mb && first && 'IntersectionObserver' in window) {
+		var vis = { a: true, b: false }, mo = new IntersectionObserver(function (es) {
+			es.forEach(function (en) { if (en.target === first) vis.a = en.isIntersecting; else vis.b = en.isIntersecting; });
+			mb.classList.toggle('in', !vis.a && !vis.b);
+		});
+		mo.observe(first); if (last) mo.observe(last);
+	}
+
+	// Мүмкіндіктер беті: қай бөлімде тұрғаны сол жақта белгіленеді
+	var mn = d.querySelectorAll('.mod_n a');
+	if (mn.length && 'IntersectionObserver' in window) {
+		var no2 = new IntersectionObserver(function (es) {
+			es.forEach(function (en) { if (en.isIntersecting) mn.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); });
+		}, { rootMargin: '-20% 0px -70% 0px' });
+		d.querySelectorAll('.mod_g').forEach(function (g) { no2.observe(g); });
 	}
 
 	// Ішкі беттердегі графиктер мен сандар көрінгенде

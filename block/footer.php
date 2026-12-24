@@ -26,6 +26,9 @@
 </footer>
 
 <a class="wa_fab" href="<?=e($wa_link)?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?=icon('wa')?></a>
+<? if ($page['id'] != 'signup'): ?>
+<div class="mbar" id="mbar"><a class="btn" href="<?=e($su ?? '/signup/')?>"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_soft" href="<?=e($wa_link)?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?=icon('wa')?></a></div>
+<? endif ?>
 
 <script src="/assets/pl/jquery.min.js"></script>
 <script src="/assets/pl/jquery.mask.min.js"></script>

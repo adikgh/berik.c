@@ -5,7 +5,7 @@
 ini_set('memory_limit', '1024M');
 set_time_limit(0);
 $root = dirname(__DIR__);
-$list = ['bag' => 'light', 'burger' => 'light', 'boxes' => 'light', 'printer' => 'dark', 'receipt' => 'dark'];
+$list = ['bag' => 'light', 'burger' => 'light', 'boxes' => 'light', 'printer' => 'dark', 'receipt' => 'dark', 'coffee' => 'light', 'lagman' => 'light'];
 
 function cut($src, $mode) {
 	$im = imagecreatefromstring(file_get_contents($src));

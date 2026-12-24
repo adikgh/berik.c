@@ -16,10 +16,10 @@
 			<h1 class="rv"><?=we('Сұрағыңыз болса, жазыңыз')?></h1>
 			<p class="lead rv"><?=we('Тіркелуге, мәзірді енгізуге, принтер мен кассаны баптауға көмектесеміз. Әдетте WhatsApp-қа 15 минут ішінде жауап береміз.')?></p>
 		</div>
-		<div class="rv"><?=obj3d('boxes')?></div>
+		<div class="ph_art rv"><?=obj3d('printer')?></div>
 	</div>
 </section>
-<section class="sec" style="padding-top:32px">
+<section class="sec sec_t0">
 	<div class="wrap">
 		<div class="cont">
 			<a class="rv" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?><b>WhatsApp</b><small><?=e($s['phone'])?></small></a>

@@ -82,17 +82,17 @@
 			<p><?=we('Компания коды тіркелгенде беріледі, админде де тұрады')?></p>
 		</div>
 		<ol class="steps">
-			<li class="rv"><span class="tk">01</span><b><?=we('Жүктейсіз')?></b><small><?=we('Соңғы нұсқа осы беттен')?></small></li>
-			<li class="rv"><span class="tk">02</span><b><?=we('Орнатасыз')?></b><small><?=we('Әрі қарай, әрі қарай, дайын')?></small></li>
-			<li class="rv"><span class="tk">03</span><b><?=we('Компания кодын жазасыз')?></b><small><?=we('Бір рет, программа компьютерді есте сақтайды')?></small></li>
-			<li class="rv"><span class="tk">04</span><b><?=we('PIN-мен кіресіз')?></b><small><?=we('Кассир өз PIN кодымен ауысым ашады')?></small></li>
+			<li class="rv"><span class="tk">1</span><b><?=we('Жүктейсіз')?></b><small><?=we('Соңғы нұсқа осы беттен')?></small></li>
+			<li class="rv"><span class="tk">2</span><b><?=we('Орнатасыз')?></b><small><?=we('Әрі қарай, әрі қарай, дайын')?></small></li>
+			<li class="rv"><span class="tk">3</span><b><?=we('Компания кодын жазасыз')?></b><small><?=we('Бір рет, программа компьютерді есте сақтайды')?></small></li>
+			<li class="rv"><span class="tk">4</span><b><?=we('PIN-мен кіресіз')?></b><small><?=we('Кассир өз PIN кодымен ауысым ашады')?></small></li>
 		</ol>
 		<div class="more rv"><a class="btn btn_lg" href="/app/dl.php" rel="nofollow"><?=icon('dl')?><?=we('Жүктеу')?></a></div>
 	</div>
 </section>
 
 <section class="sec sec_soft">
-	<div class="wrap wrap_n">
+	<div class="wrap two">
 		<div class="sec_h rv"><h2><?=we('Сұрақтар')?></h2></div>
 		<div class="faq rv">
 			<details><summary><?=we('Қандай компьютер керек?')?><?=icon('down')?></summary><p><?=we('Windows 7 SP1, 8, 10 не 11 орнатылған кез келген компьютер не моноблок, 32 және 64 бит. Чек принтері Windows-та орнатылған болса жетеді.')?></p></details>

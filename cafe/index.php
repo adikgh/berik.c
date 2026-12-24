@@ -14,25 +14,13 @@
 	<div class="wrap ph_split">
 		<div>
 			<div class="crumb rv"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Кафеге')?></span></div>
-			<div class="tag rv ph_tag"><span class="dot"></span><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></div>
 			<h1 class="rv"><?=we('Кассадан кухняға дейін бір тапсырыс, бір экран')?></h1>
 			<p class="lead rv"><?=we('Кассир тапсырысты енгізген сәтте аспаз оны экраннан көреді. Әр тағамның өзіндік құны, складтағы қалдық және ауысым кассасы өзі есептеледі.')?></p>
 			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_soft" href="#cost"><?=we('Өзіндік құн қалай есептеледі')?></a></div>
+			<p class="ph_n rv"><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></p>
 		</div>
-		<div class="rv"><?=obj3d('burger', '', w('Бургер, фри және сусын'))?></div>
-	</div>
-</section>
-
-<section class="sec">
-	<div class="wrap">
-		<div class="split split_r" id="hall">
-			<div class="split_t rv">
-				<span class="eyebrow"><?=we('Зал мен үстелдер')?></span>
-				<h2><?=we('Қай үстел бос, қайсысы күтіп отыр, бірден көрінеді')?></h2>
-				<p><?=we('Үстелдер торы кассада тұрады, ашық тапсырысы бар үстел сары түспен белгіленеді. Үстел нөмірі чекте, кухня экранында және Telegram хабарында шығады.')?></p>
-				<ul class="chk"><li><?=icon('check')?><?=we('Залдағы тапсырысқа сервис пайызы өзі қосылады')?></li><li><?=icon('check')?><?=we('Кассир сервисті бір басумен алып тастай алады')?></li><li><?=icon('check')?><?=we('Үстелдегі QR-дан келген тапсырыс үстелге өзі жазылады')?></li></ul>
-			</div>
-			<div class="box rv">
+		<div class="ph_art rv">
+			<div class="box">
 				<div class="box_h"><b><?=we('Зал')?></b><small><?=we('3 үстел бос емес')?></small></div>
 				<div class="tbls">
 					<div><b>1</b></div>
@@ -46,6 +34,22 @@
 				</div>
 				<div class="rows" style="margin-top:8px"><div><span><?=we('4-үстел')?></span><b>12 900 ₸</b></div><div><span><?=we('Қызмет көрсету')?> · 10%</span><b>1 290 ₸</b></div><div class="tot"><span><?=we('Төлеуге')?></span><b>14 190 ₸</b></div></div>
 				<p class="note"><?=we('Мысал. Сервис пайызын өзіңіз белгілейсіз')?></p>
+			</div>
+			<?=obj3d('lagman', 'ph_o o_lag')?>
+		</div>
+	</div>
+</section>
+
+<section class="sec">
+	<div class="wrap">
+		<div class="two hall" id="hall">
+			<div class="sec_h rv">
+				<span class="eyebrow"><?=we('Зал мен үстелдер')?></span>
+				<h2><?=we('Қай үстел бос, қайсысы күтіп отыр, бірден көрінеді')?></h2>
+			</div>
+			<div class="split_t rv">
+				<p class="lead" style="margin:0;max-width:none"><?=we('Үстелдер торы кассада тұрады, ашық тапсырысы бар үстел сары түспен белгіленеді. Үстел нөмірі чекте, кухня экранында және Telegram хабарында шығады.')?></p>
+				<ul class="chk"><li><?=icon('check')?><?=we('Залдағы тапсырысқа сервис пайызы өзі қосылады')?></li><li><?=icon('check')?><?=we('Кассир сервисті бір басумен алып тастай алады')?></li><li><?=icon('check')?><?=we('Үстелдегі QR-дан келген тапсырыс үстелге өзі жазылады')?></li></ul>
 			</div>
 		</div>
 

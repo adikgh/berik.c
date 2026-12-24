@@ -79,9 +79,9 @@
 			'items' => array_map('w', (array)$p['items']),
 		];
 	}
-	// Тарифтер бетіндегі салыстыру: модуль → қай тарифтен бастап
+	// Тарифтер бетіндегі салыстыру: модуль → қай тарифтен бастап. soon: әлі дайын емес, «Кезекте» болып шығады
 	$mods = [];
-	foreach ((array)@$T['modules'] as $m) $mods[] = [$m['code'], w($m['name']), $m['from']];
+	foreach ((array)@$T['modules'] as $m) $mods[] = [$m['code'], w($m['name']), $m['from'], !empty($m['soon'])];
 
 	// «Не жаңа»: config/news.json, жаңасы басында
 	function news_list($n = 10) {
