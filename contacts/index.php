@@ -9,25 +9,21 @@
 	include ROOT.'/block/header.php';
 ?>
 <main>
-<section class="ph">
+<section class="ph ph_cont">
 	<div class="wrap ph_split">
 		<div>
 			<div class="crumb rv"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Байланыс')?></span></div>
 			<h1 class="rv"><?=we('Сұрағыңыз болса, жазыңыз')?></h1>
 			<p class="lead rv"><?=we('Тіркелуге, мәзірді енгізуге, принтер мен кассаны баптауға көмектесеміз. Әдетте WhatsApp-қа 15 минут ішінде жауап береміз.')?></p>
+			<div class="hero_btn rv"><a class="btn btn_lg" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?><?=we('WhatsApp-қа жазу')?></a></div>
+			<div class="cont rv">
+				<a href="tel:+<?=e($s['wa'])?>"><small><?=we('Телефон')?></small><b><?=e($s['phone'])?></b></a>
+				<? if ($s['tg']): ?><a href="https://t.me/<?=e($s['tg'])?>" target="_blank" rel="noopener"><small>Telegram</small><b>@<?=e($s['tg'])?></b></a><? endif ?>
+				<? if ($s['email']): ?><a href="mailto:<?=e($s['email'])?>"><small>Email</small><b><?=e($s['email'])?></b></a><? endif ?>
+				<a href="/signup/"><small><?=we('Өзіңіз бастаңыз')?></small><b><?=wf('Тіркелу 2 минут, %d күн тегін', $s['trial'])?></b></a>
+			</div>
 		</div>
-		<div class="rv"><?=obj3d('boxes')?></div>
-	</div>
-</section>
-<section class="sec" style="padding-top:32px">
-	<div class="wrap">
-		<div class="cont">
-			<a class="rv" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?><b>WhatsApp</b><small><?=e($s['phone'])?></small></a>
-			<a class="rv" href="tel:+<?=e($s['wa'])?>"><?=icon('phone')?><b><?=we('Телефон')?></b><small><?=e($s['phone'])?></small></a>
-			<a class="rv" href="/signup/"><?=icon('arrow')?><b><?=we('Өзіңіз бастаңыз')?></b><small><?=wf('Тіркелу 2 минут, %d күн тегін', $s['trial'])?></small></a>
-			<? if ($s['tg']): ?><a class="rv" href="https://t.me/<?=e($s['tg'])?>" target="_blank" rel="noopener"><?=icon('tg')?><b>Telegram</b><small>@<?=e($s['tg'])?></small></a><? endif ?>
-			<? if ($s['email']): ?><a class="rv" href="mailto:<?=e($s['email'])?>"><?=icon('mail')?><b>Email</b><small><?=e($s['email'])?></small></a><? endif ?>
-		</div>
+		<div class="vis rv"><?=obj3d('boxes')?></div>
 	</div>
 </section>
 </main>

@@ -14,12 +14,20 @@
 	<div class="wrap ph_split">
 		<div>
 			<div class="crumb rv"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Кафеге')?></span></div>
-			<div class="tag rv ph_tag"><span class="dot"></span><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></div>
 			<h1 class="rv"><?=we('Кассадан кухняға дейін бір тапсырыс, бір экран')?></h1>
 			<p class="lead rv"><?=we('Кассир тапсырысты енгізген сәтте аспаз оны экраннан көреді. Әр тағамның өзіндік құны, складтағы қалдық және ауысым кассасы өзі есептеледі.')?></p>
-			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_soft" href="#cost"><?=we('Өзіндік құн қалай есептеледі')?></a></div>
+			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_line" href="#cost"><?=we('Өзіндік құн қалай есептеледі')?></a></div>
+			<p class="hero_n rv"><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></p>
 		</div>
-		<div class="rv"><?=obj3d('burger', '', w('Бургер, фри және сусын'))?></div>
+		<div class="vis vis_cafe rv">
+			<?=obj3d('burger', '', w('Бургер, фри және сусын'))?>
+			<div class="rcp" aria-hidden="true">
+				<b><?=we('Чизбургер')?></b>
+				<p><span><?=we('Сату бағасы')?></span><em>1 900 ₸</em></p>
+				<p><span><?=we('Өзіндік құн')?></span><em>−760 ₸</em></p>
+				<p class="tot"><span><?=we('Пайда')?> · 60%</span><em>1 140 ₸</em></p>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -27,7 +35,6 @@
 	<div class="wrap">
 		<div class="split split_r" id="hall">
 			<div class="split_t rv">
-				<span class="eyebrow"><?=we('Зал мен үстелдер')?></span>
 				<h2><?=we('Қай үстел бос, қайсысы күтіп отыр, бірден көрінеді')?></h2>
 				<p><?=we('Үстелдер торы кассада тұрады, ашық тапсырысы бар үстел сары түспен белгіленеді. Үстел нөмірі чекте, кухня экранында және Telegram хабарында шығады.')?></p>
 				<ul class="chk"><li><?=icon('check')?><?=we('Залдағы тапсырысқа сервис пайызы өзі қосылады')?></li><li><?=icon('check')?><?=we('Кассир сервисті бір басумен алып тастай алады')?></li><li><?=icon('check')?><?=we('Үстелдегі QR-дан келген тапсырыс үстелге өзі жазылады')?></li></ul>
@@ -44,14 +51,13 @@
 					<div class="busy"><b>7</b><small>5 300 ₸</small></div>
 					<div><b>8</b></div>
 				</div>
-				<div class="rows" style="margin-top:8px"><div><span><?=we('4-үстел')?></span><b>12 900 ₸</b></div><div><span><?=we('Қызмет көрсету')?> · 10%</span><b>1 290 ₸</b></div><div class="tot"><span><?=we('Төлеуге')?></span><b>14 190 ₸</b></div></div>
+				<div class="rows"><div><span><?=we('4-үстел')?></span><b>12 900 ₸</b></div><div><span><?=we('Қызмет көрсету')?> · 10%</span><b>1 290 ₸</b></div><div class="tot"><span><?=we('Төлеуге')?></span><b>14 190 ₸</b></div></div>
 				<p class="note"><?=we('Мысал. Сервис пайызын өзіңіз белгілейсіз')?></p>
 			</div>
 		</div>
 
 		<div class="split">
 			<div class="split_t rv">
-				<span class="eyebrow"><?=we('Кухня экраны')?></span>
 				<h2><?=we('Аспаз кезекті көреді, кассир дайынын біледі')?></h2>
 				<p><?=we('Тапсырыс кухняға бірден түседі. Қайсысы неше минут күтіп тұрғаны көрінеді, кешігіп жатқаны ерекшеленеді.')?></p>
 				<ul class="chk"><li><?=icon('check')?><?=we('Зал, өзімен алу, жеткізу бір кезекте')?></li><li><?=icon('check')?><?=we('Тағамға пікір: «пиязсыз», «ащы емес»')?></li><li><?=icon('check')?><?=we('Алдын ала тапсырыс уақытында түседі')?></li></ul>
@@ -68,7 +74,6 @@
 
 		<div class="split split_r" id="cost">
 			<div class="split_t rv">
-				<span class="eyebrow"><?=we('Өзіндік құн')?></span>
 				<h2><?=we('Қай тағам табыс әкелетінін білесіз')?></h2>
 				<p><?=we('Тағам құрамын бір рет енгізесіз. Накладной бойынша шикізат бағасы өзгерсе, өзіндік құн да қайта есептеледі.')?></p>
 				<ul class="chk"><li><?=icon('check')?><?=we('Накладной фотодан не Excel-ден')?></li><li><?=icon('check')?><?=we('Склад қалдығы нақты уақытта')?></li><li><?=icon('check')?><?=we('Әр тағамның маржасы мен ABC тобы')?></li></ul>
@@ -85,14 +90,13 @@
 						<tr><td><?=we('Қорап, салфетка')?></td><td class="r">1</td><td class="r">65 ₸</td></tr>
 					</tbody>
 				</table>
-				<div class="rows" style="margin-top:8px"><div><span><?=we('Өзіндік құн')?> · 40%</span><b>760 ₸</b></div><div class="tot"><span><?=we('Пайда')?> · 60%</span><b>1 140 ₸</b></div></div>
+				<div class="rows"><div><span><?=we('Өзіндік құн')?> · 40%</span><b>760 ₸</b></div><div class="tot"><span><?=we('Пайда')?> · 60%</span><b>1 140 ₸</b></div></div>
 				<p class="note"><?=we('Мысал. Сандар сіздің бағаларыңызбен есептеледі')?></p>
 			</div>
 		</div>
 
 		<div class="split">
 			<div class="split_t rv">
-				<span class="eyebrow"><?=we('Ауысым')?></span>
 				<h2><?=we('Ауысым жабылғанда касса өзі есептеледі')?></h2>
 				<p><?=we('Кассир ауысымды ашқанда кассадағы ақшаны жазады. Жапқанда жүйе қолма-қол, Kaspi және карта бойынша қанша болуы керегін көрсетеді.')?></p>
 			</div>
@@ -114,12 +118,12 @@
 
 <section class="sec sec_soft">
 	<div class="wrap">
-		<div class="sec_h rv"><h2><?=we('Әр қызметкер өз бөлімін ғана көреді')?></h2><p><?=we('Құқықтарды өзіңіз бересіз')?></p></div>
-		<div class="cards4">
-			<div class="ft rv"><span class="ft_i"><?=icon('cash')?></span><h3><?=we('Кассир')?></h3><p><?=we('Тапсырыс, төлем, ауысым. Кассаға PIN кодпен кіреді')?></p></div>
-			<div class="ft rv"><span class="ft_i"><?=icon('chef')?></span><h3><?=we('Аспаз')?></h3><p><?=we('Кухня экраны, стоп-лист, накладной')?></p></div>
-			<div class="ft rv"><span class="ft_i"><?=icon('box')?></span><h3><?=we('Раздача')?></h3><p><?=we('Дайын тапсырыстар, курьерге беру')?></p></div>
-			<div class="ft rv"><span class="ft_i"><?=icon('chart')?></span><h3><?=we('Иесі')?></h3><p><?=we('Бәрі, кез келген жерден, телефоннан да')?></p></div>
+		<div class="sh rv"><h2><?=we('Әр қызметкер өз бөлімін ғана көреді')?></h2><p><?=we('Құқықтарды өзіңіз бересіз')?></p></div>
+		<div class="fl fl4">
+			<div class="fi rv"><h3><?=icon('cash')?><?=we('Кассир')?></h3><p><?=we('Тапсырыс, төлем, ауысым. Кассаға PIN кодпен кіреді')?></p></div>
+			<div class="fi rv"><h3><?=icon('chef')?><?=we('Аспаз')?></h3><p><?=we('Кухня экраны, стоп-лист, накладной')?></p></div>
+			<div class="fi rv"><h3><?=icon('box')?><?=we('Раздача')?></h3><p><?=we('Дайын тапсырыстар, курьерге беру')?></p></div>
+			<div class="fi rv"><h3><?=icon('chart')?><?=we('Иесі')?></h3><p><?=we('Бәрі, кез келген жерден, телефоннан да')?></p></div>
 		</div>
 	</div>
 </section>
