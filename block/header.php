@@ -1,13 +1,18 @@
 <?
-	// Шапка. «Шешімдер» компьютерде ашылмалы тізім, телефонда жалпы мәзірге жайылып шығады.
-	$nav_sol = [
-		['/cafe/', w('Кафеге'), w('Зал, кухня және өзіндік құн'), 'cafe', 'store'],
-		['/courier/', w('Доставкаға'), w('Курьер мен ақша бақылауда'), 'courier', 'bike'],
-		['/mobile/', w('Телефондағы касса'), w('Компьютерсіз сатасыз'), 'mobile', 'phone'],
-		['/app/', w('Windows программасы'), w('Интернетсіз сатады'), 'app', 'win'],
+	// Мәзір: [сілтеме, аты, id] не топ: [null, аты, [[сілтеме, аты, қысқаша, id], ...]]
+	$nav = [
+		['/features/', w('Мүмкіндіктер'), 'features'],
+		[null, w('Кімге'), [
+			['/cafe/', w('Кафе мен асхана'), w('Зал, кухня және өзіндік құн'), 'cafe'],
+			['/courier/', w('Доставка'), w('Курьер мен ақша бақылауда'), 'courier'],
+		]],
+		[null, w('Касса'), [
+			['/app/', w('Windows программасы'), w('Интернетсіз сатады'), 'app'],
+			['/mobile/', w('Телефондағы касса'), w('Компьютер керек емес'), 'mobile'],
+		]],
+		['/price/', w('Тарифтер'), 'price'],
+		['/contacts/', w('Байланыс'), 'contacts'],
 	];
-	$nav_a = function ($u, $t, $id) use ($page) { return '<a href="'.$u.'"'.($id == $page['id'] ? ' class="on" aria-current="page"' : '').'>'.e($t).'</a>'; };
-	$sol_on = in_array($page['id'], array_column($nav_sol, 3), true);
 ?>
 <header class="hd" id="top">
 	<div class="wrap hd_in">
@@ -16,24 +21,23 @@
 			<span>BERIK <b>POS</b></span>
 		</a>
 		<nav class="nav" id="nav">
-			<?=$nav_a('/features/', w('Мүмкіндіктер'), 'features')?>
-			<div class="nav_g" id="navSol">
-				<button type="button" class="nav_b<?=$sol_on ? ' on' : ''?>" aria-haspopup="true" aria-expanded="false"><?=we('Шешімдер')?><?=icon('down')?></button>
+			<? foreach ($nav as $n): if ($n[0]): ?>
+			<a class="nav_a<?=$n[2] == $page['id'] ? ' on' : ''?>" href="<?=$n[0]?>"<?=$n[2] == $page['id'] ? ' aria-current="page"' : ''?>><?=e($n[1])?></a>
+			<? else: $on = in_array($page['id'], array_column($n[2], 3), true); ?>
+			<div class="nav_g">
+				<button type="button" class="nav_a<?=$on ? ' on' : ''?>" aria-expanded="false"><?=e($n[1])?><?=icon('down')?></button>
 				<div class="nav_d">
-					<? foreach ($nav_sol as $n): ?>
-					<a href="<?=$n[0]?>"<?=$n[3] == $page['id'] ? ' class="on" aria-current="page"' : ''?>><?=icon($n[4])?><span><b><?=e($n[1])?></b><small><?=e($n[2])?></small></span></a>
-					<? endforeach ?>
+					<? foreach ($n[2] as $d): ?><a href="<?=$d[0]?>"<?=$d[3] == $page['id'] ? ' class="on" aria-current="page"' : ''?>><b><?=e($d[1])?></b><small><?=e($d[2])?></small></a><? endforeach ?>
 				</div>
 			</div>
-			<?=$nav_a('/price/', w('Тарифтер'), 'price')?>
-			<?=$nav_a('/contacts/', w('Байланыс'), 'contacts')?>
-			<a class="nav_m" href="<?=e($s['login'])?>"><?=we('Кіру')?></a>
+			<? endif; endforeach ?>
+			<a class="nav_a nav_m" href="<?=e($s['login'])?>"><?=we('Кіру')?></a>
 		</nav>
 		<div class="hd_act">
 			<div class="lng" id="lng">
-				<button type="button" class="lng_b" aria-label="<?=e($langs[$lang])?>" aria-haspopup="true" aria-expanded="false"><?=icon('globe')?><span><?=$lang == 'kz' ? 'ҚАЗ' : strtoupper($lang)?></span></button>
-				<div class="lng_m" role="menu">
-					<? foreach ($langs as $lk => $ln): ?><a role="menuitem" href="<?=e(lang_url($lk))?>"<?=$lk == $lang ? ' class="on"' : ''?>><?=e($ln)?></a><? endforeach ?>
+				<button type="button" class="lng_b" aria-haspopup="true" aria-expanded="false" aria-label="<?=we('Тіл')?>"><?=icon('globe')?><span><?=e($langs[$lang])?></span></button>
+				<div class="lng_m">
+					<? foreach ($langs as $lk => $ln): ?><a href="<?=e(lang_url($lk))?>"<?=$lk == $lang ? ' class="on"' : ''?>><?=e($ln)?></a><? endforeach ?>
 				</div>
 			</div>
 			<a class="hd_login hide_m" href="<?=e($s['login'])?>"><?=we('Кіру')?></a>

@@ -18,7 +18,7 @@
 			['bell', w('Сайт пен QR-дан тапсырыс'), w('Клиент сайттан не QR мәзірден тапсырыс берсе, кассада дыбыс шығады. Кассир алдын ала төлемін көріп, «Қабылдау» басады.'), 'start'],
 			['wifi', w('Windows касса программасы'), w('Интернетсіз сатады, чекті диалогсыз басады, кез келген экранға бейімделеді. Өзі жаңарады, Windows 7-де де жұмыс істейді.'), 'pro', '/app/'],
 		]],
-		['lagman', w('Кухня мен раздача'), w('Тапсырыс кезекпен, ешнәрсе ұмытылмайды'), [
+		['receipt', w('Кухня мен раздача'), w('Тапсырыс кезекпен, ешнәрсе ұмытылмайды'), [
 			['chef', w('Кухня экраны'), w('Жаңа тапсырыс бірден шығады, қайсысы неше минут күтіп тұрғаны көрінеді. «Дайын» бір батырмамен.'), 'pro'],
 			['box', w('Раздача'), w('Дайын тапсырыстар бір жерде: курьерге тағайындау, залға беру, өзі алып кетуге шақыру.'), 'start'],
 			['print', w('Кухня принтері'), w('Кухня чегі аспаздың жеке принтерінен шығады, клиент чегі кассада қалады.'), 'pro', '/app/'],
@@ -35,7 +35,7 @@
 			['box', w('Қалдық'), w('Тағам сатылғанда шикізат складтан өзі шегеріледі. Ревизия мен шығын есебі.'), 'pro'],
 			['coin', w('Себес (өзіндік құн)'), w('Граммовка шаблондары, жартылай фабрикат, әр тағамның өзіндік құны мен маржасы.'), 'pro'],
 		]],
-		['coffee', w('Клиент және маркетинг'), w('Клиент қайта келсін'), [
+		['burger', w('Клиент және маркетинг'), w('Клиент қайта келсін'), [
 			['qr', w('QR мәзір'), w('Үстелдегі QR-дан мәзір ашылады, клиент өзі тапсырыс береді. Әр бизнес түріне өз дизайн шаблондары. Мекеменің өз доменінде ашылады, әр санатқа бөлек QR.'), 'start'],
 			['user', w('Клиенттер базасы'), w('Нөмір, мекенжай, тапсырыс тарихы. Келесі жолы касса бірден толтырады.'), 'start'],
 			['gift', w('Акция, кэшбэк, сыйлық'), w('Пайыздық жеңілдік, сатылымға қарай кэшбэк, әр N-ші тапсырысқа сыйлық.'), 'pro'],
@@ -59,30 +59,34 @@
 		<div class="ph_in">
 			<h1 class="rv"><?=we('Кафе жұмысының әр бөлігіне бір модуль')?></h1>
 			<p class="lead rv"><?=wf('Барлық модуль бір базада жұмыс істейді. Тегін сынақта %d күн бәрі ашық, сосын керек тарифті таңдайсыз.', $s['trial'])?></p>
-			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_soft" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?>WhatsApp</a></div>
-			<p class="ph_n rv"><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></p>
+			<div class="hero_btn rv"><a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a><a class="btn btn_lg btn_line" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?>WhatsApp</a></div>
+			<p class="hero_n rv"><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></p>
 		</div>
 	</div>
 </section>
 <section class="sec sec_t0">
-	<div class="wrap">
-		<div class="mods">
-		<nav class="mod_n" aria-label="<?=we('Мүмкіндіктер')?>"><? foreach ($groups as $i => $g): ?><a href="#m<?=$i + 1?>"<?=$i ? '' : ' class="on"'?>><?=e($g[1])?></a><? endforeach ?></nav>
-		<div>
-		<? foreach ($groups as $i => $g): ?>
-		<div class="mod_g" id="m<?=$i + 1?>">
-			<div class="mod_gh rv"><?=obj3d($g[0])?><div><h2><?=e($g[1])?></h2><p><?=e($g[2])?></p></div></div>
-			<div class="mod_l">
-				<? foreach ($g[3] as $m): ?>
-				<div class="mod rv">
-					<h3><?=icon($m[0] == 'list' ? 'chart' : $m[0])?><?=e($m[1])?><span class="pl"><?=wf($m[3] == 'max' ? '%s тарифі' : '%s тарифінен', $P[$m[3]])?></span></h3>
-					<p><?=e($m[2])?><? if (!empty($m[4])): ?> <a class="lnk" href="<?=$m[4]?>"><?=we('Толығырақ')?><?=icon('arrow')?></a><? endif ?></p>
-				</div>
-				<? endforeach ?>
+	<div class="wrap mods" id="mods">
+		<aside class="mods_s">
+			<div class="term" role="group" aria-label="<?=we('Тариф')?>">
+				<button type="button" data-plan="max" aria-pressed="true"><?=we('Бәрі')?></button><button type="button" data-plan="start" aria-pressed="false">Start</button><button type="button" data-plan="pro" aria-pressed="false">Pro</button>
 			</div>
-		</div>
-		<? endforeach ?>
-		</div>
+			<nav><? foreach ($groups as $gi => $g): ?><a href="#m<?=$gi?>"><?=e($g[1])?></a><? endforeach ?></nav>
+		</aside>
+		<div>
+			<? foreach ($groups as $gi => $g): ?>
+			<section class="mod_g" id="m<?=$gi?>">
+				<div class="mod_h rv"><div><h2><?=e($g[1])?></h2><p><?=e($g[2])?></p></div><?=obj3d($g[0])?></div>
+				<div class="mod_l">
+					<? foreach ($g[3] as $m): ?>
+					<div class="mod" data-from="<?=$m[3]?>">
+						<h3><?=icon($m[0] == 'list' ? 'chart' : $m[0])?><?=e($m[1])?></h3>
+						<p><?=e($m[2])?><? if (!empty($m[4])): ?> <a class="lnk" href="<?=$m[4]?>"><?=we('Толығырақ')?></a><? endif ?></p>
+						<span class="tk"><?=$P[$m[3]]?></span>
+					</div>
+					<? endforeach ?>
+				</div>
+			</section>
+			<? endforeach ?>
 		</div>
 	</div>
 </section>

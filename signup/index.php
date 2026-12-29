@@ -26,6 +26,8 @@
 			<div class="crumb"><a href="/"><?=we('Басты бет')?></a><span>/</span><span><?=we('Тіркелу')?></span></div>
 			<h1><?=we('Компанияңызды 2 минутта ашыңыз')?></h1>
 			<p class="lead"><?=wf('Форманы толтырсаңыз, бәрі өзі дайындалады. %d күн бойы барлық модуль тегін, карта керек емес.', $s['trial'])?></p>
+		</div>
+		<div class="su_more">
 			<ul class="su_get">
 				<li><?=icon('store')?><div><b><?=we('Компания мен филиал')?></b><small><?=we('Атауы мен қаласы, бірінші филиал')?></small></div></li>
 				<li><?=icon('chart')?><div><b><?=we('Админ кабинеті')?></b><small><?=we('Телефон нөміріңіз бен пароліңізбен кіресіз')?></small></div></li>
@@ -35,7 +37,7 @@
 			<?=obj3d('printer', 'su_o')?>
 		</div>
 
-		<div>
+		<div class="su_f">
 			<!-- 1. Форма -->
 			<div class="su_step on" data-s="1">
 				<form class="form" id="suForm" novalidate autocomplete="on">

@@ -18,7 +18,7 @@
 		</div>
 	</div>
 	<div class="mp_rc" aria-hidden="true">
-		<div class="ph_h"><span class="tk">№248</span><em class="st_road"><?=we('Төленді')?></em></div>
+		<div class="ph_h"><span class="tk">№250</span><em class="st_road"><?=we('Төленді')?></em></div>
 		<div class="ph_sum"><b>7 900 ₸</b><span>Kaspi QR</span></div>
 	</div>
 	<? if (!isset($mp_o) || $mp_o): ?><?=obj3d('bag', 'mp_o')?><? endif ?>

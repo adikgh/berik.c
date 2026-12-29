@@ -16,8 +16,8 @@
 		<p class="lead rv"><?=we('Соңғы өзгеріс: 2026 жылғы 4 желтоқсан')?></p>
 	</div>
 </section>
-<section class="sec" style="padding-top:24px">
-	<div class="wrap" style="max-width:760px;line-height:1.65">
+<section class="sec sec_t0">
+	<div class="wrap"><div class="doc">
 		<h2><?=we('Біз кімбіз')?></h2>
 		<p><?=we('BERIK POS — кафе мен мейрамханаларға арналған касса, админ панелі, жеткізу және QR мәзір жүйесі.')?></p>
 
@@ -35,7 +35,7 @@
 
 		<h2><?=we('Байланыс')?></h2>
 		<p><?=we('Сұрақтарыңыз болса:')?> <a href="<?=e($wa_link)?>" target="_blank" rel="noopener">WhatsApp <?=e($s['phone'])?></a></p>
-	</div>
+	</div></div>
 </section>
 </main>
 <? include ROOT.'/block/footer.php' ?>

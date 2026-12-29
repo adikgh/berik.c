@@ -128,8 +128,7 @@
         {
             "code": "agg",
             "name": "Яндекс Еда, Glovo, Wolt",
-            "from": "max",
-            "soon": true
+            "from": "max"
         }
     ]
 }
