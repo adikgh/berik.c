@@ -12,20 +12,34 @@
 ?>
 <main>
 
-<!-- Hero: тақырып және №248 тапсырысының бес экраны -->
-<section class="hero">
-	<div class="wrap hero_in">
-		<h1 class="rv"><?=we('Кафе мен доставкаға арналған касса')?> <span class="g"><?=we('бір тапсырыс, бес экран')?></span></h1>
-		<div class="hero_r rv">
-			<p class="lead"><?=we('Касса, кухня, раздача, курьер және админ бір жүйеде жұмыс істейді. Тапсырыс жоғалмайды, түсім мен өзіндік құн әр кезде белгілі.')?></p>
+<!-- Hero: кафе үстеліндегі касса, экраны HTML (block/heroscr.php) -->
+<section class="hero" id="hero">
+	<div class="hero_pic">
+		<picture><source media="(max-width:1100px)" srcset="/assets/img/hero/counter_m.webp" width="936" height="740"><img src="/assets/img/hero/counter.webp" width="1536" height="864" alt="<?=we('Кафе үстеліндегі BERIK POS кассасы')?>" fetchpriority="high"></picture>
+		<? include ROOT.'/block/heroscr.php' ?>
+	</div>
+	<div class="wrap">
+		<div class="hero_txt">
+			<h1><?=we('Кафе мен доставкаға арналған касса')?></h1>
+			<p class="lead"><?=we('Касса, кухня, курьер және есеп бір жүйеде. Тапсырыс жоғалмайды, кешке ақша өзі есептеледі.')?></p>
 			<div class="hero_btn">
 				<a class="btn btn_lg" href="/signup/"><?=we('Тегін бастау')?><?=icon('arrow')?></a>
-				<a class="btn btn_lg btn_line" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?>WhatsApp</a>
+				<a class="btn btn_lg btn_inv" href="<?=e($wa_link)?>" target="_blank" rel="noopener"><?=icon('wa')?>WhatsApp</a>
 			</div>
 			<p class="hero_n"><?=wf('%d күн тегін · карта керек емес', $s['trial'])?></p>
 		</div>
 	</div>
-	<div class="wrap wrap_w"><? include ROOT.'/block/stage.php' ?></div>
+</section>
+
+<!-- №248 тапсырысының бес экраны -->
+<section class="sec sec_way" id="flow">
+	<div class="wrap">
+		<div class="sh rv">
+			<h2><?=we('Бір тапсырыстың жолы')?></h2>
+			<p><?=we('Бес экран бір-бірімен байланысқан, бәрі өзі жаңарады')?></p>
+		</div>
+	</div>
+	<div class="wrap wrap_w rv"><? include ROOT.'/block/stage.php' ?></div>
 </section>
 
 <!-- Бұрын / қазір -->
@@ -163,9 +177,9 @@
 		<div class="fmt">
 			<? foreach ([
 				['bag', w('Доставка'), w('Курьер мен ақша бақылауда'), [w('Жеткізу аймақтары'), w('Курьер қосымшасы, 2GIS маршрут'), w('Курьердің күндік есебі')], 'Start', '/courier/'],
-				['printer', w('Кафе мен асхана'), w('Зал, кухня және өзіндік құн'), [w('Зал мен үстелдер'), w('Склад, накладной, себес'), w('Ауысым есебі')], 'Pro', '/cafe/'],
+				['lagman', w('Кафе мен асхана'), w('Зал, кухня және өзіндік құн'), [w('Зал мен үстелдер'), w('Склад, накладной, себес'), w('Ауысым есебі')], 'Pro', '/cafe/'],
 				['burger', w('Фастфуд'), w('Кезек жылдам жүруі керек'), [w('Бірнеше касса қатары'), w('Кухня экраны мен принтері'), w('Стоп-лист')], 'Pro', '/signup/?plan=pro'],
-				['boxes', w('Кофейня'), w('Клиент қайта келсін'), [w('Жылдам касса'), w('QR мәзір'), w('Кэшбэк, әр N-ші тапсырысқа сыйлық')], 'Pro', '/signup/?plan=pro'],
+				['coffee', w('Кофейня'), w('Клиент қайта келсін'), [w('Жылдам касса'), w('QR мәзір'), w('Кэшбэк, әр N-ші тапсырысқа сыйлық')], 'Pro', '/signup/?plan=pro'],
 			] as $f): ?>
 			<a class="fmt_c rv" href="<?=$f[5]?>">
 				<div>

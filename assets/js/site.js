@@ -94,7 +94,7 @@
 	// Басты сахна: №248 бес экраннан өтеді. Көрінгенде бір рет өзі ойнайды, басса не меңзер кірсе тоқтайды.
 	var stg = d.getElementById('stage');
 	if (stg) {
-		var tabs = [].slice.call(stg.querySelectorAll('[role=tab]')), pans = [].slice.call(stg.querySelectorAll('.st_p')), cur = 0, timer = null;
+		var tabs = [].slice.call(stg.querySelectorAll('[role=tab]')), pans = [].slice.call(stg.querySelectorAll('.st_p')), first = 1, cur = first, timer = null;
 		var show = function (i) {
 			cur = i;
 			tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; t.classList.toggle('past', j < i); });
@@ -117,7 +117,7 @@
 			var sio = new IntersectionObserver(function (es) {
 				if (!es[0].isIntersecting || timer || stg.getAttribute('data-stop')) return;
 				sio.disconnect();
-				timer = setInterval(function () { if (cur < tabs.length - 1) show(cur + 1); else { stop(); show(0); } }, 4000);
+				timer = setInterval(function () { if (cur < tabs.length - 1) show(cur + 1); else { stop(); show(first); } }, 4000);
 			}, { threshold: 0.35 });
 			sio.observe(stg);
 		}

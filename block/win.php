@@ -1,6 +1,6 @@
 <?
 	// Windows программасының терезесі (CSS): касса + Офлайн/Онлайн белгісі ауысады. $win_o = 3D зат көрсету (true/false)
-	$win_items = [[w('Дабл бургер'), '2 400'], [w('Лаваш тауық'), '1 900'], [w('Фри'), '900'], [w('Кола 0.5'), '600'], [w('Манты, 5 дана'), '1 800'], [w('Лағман'), '2 200']];
+	$win_items = [[w('Дабл бургер'), '2 400', 'dabl'], [w('Лаваш тауық'), '1 900', 'lavash'], [w('Фри'), '900', 'fri'], [w('Кола 0.5'), '600', 'cola'], [w('Манты, 5 дана'), '1 800', 'manty'], [w('Лағман'), '2 200', 'lagman']];
 ?>
 <div class="win_w">
 	<div class="win" aria-hidden="true">
@@ -11,7 +11,7 @@
 		<div class="win_b">
 			<div class="win_m">
 				<div class="win_cats"><span class="on"><?=we('Бургер')?></span><span><?=we('Лаваш')?></span><span><?=we('Ыстық тағам')?></span><span><?=we('Сусын')?></span></div>
-				<div class="win_grid"><? foreach ($win_items as $i => $it): ?><div<?=$i == 0 ? ' class="on"' : ''?>><b><?=e($it[0])?></b><small><?=$it[1]?> ₸</small></div><? endforeach ?></div>
+				<div class="win_grid"><? foreach ($win_items as $i => $it): ?><div<?=$i == 0 ? ' class="on"' : ''?>><img src="/assets/img/dish/<?=$it[2]?>.webp" alt="" width="96" height="96" loading="lazy"><b><?=e($it[0])?></b><small><?=$it[1]?> ₸</small></div><? endforeach ?></div>
 			</div>
 			<div class="win_cart">
 				<div class="win_ch"><span class="tk">№249</span><small><?=we('Өзімен алу')?></small></div>
