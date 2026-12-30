@@ -482,7 +482,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fld > span { font-size: 14px; font-weight: 500; color: var(--t2); }
 .fld > span small { color: var(--t3); font-weight: 400; }
 .fld input, .fld select { height: 48px; width: 100%; padding: 0 14px; border: 0; border-radius: var(--r_c); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--t1); font: 500 16px/1 Nunito, sans-serif; transition: box-shadow .15s var(--ease), background-color .15s var(--ease); appearance: none; -webkit-appearance: none; }
-.fld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767c78' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
+.fld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%236b716d'%3E%3Cpath d='M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
 .fld input:focus, .fld select:focus { outline: 0; background: #fff; box-shadow: inset 0 0 0 1.5px var(--g); }
 .fld input.err, .fld select.err { box-shadow: inset 0 0 0 1.5px var(--red); background: #fff; }
 .fld_2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
