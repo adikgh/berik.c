@@ -26,4 +26,4 @@
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 	<link rel="stylesheet" href="/assets/css/site.css?v=<?=$v?>">
 </head>
-<body class="pg_<?=e($page['id'])?>">
+<body class="pg_<?=e($page['id'])?><?=$snow ? ' snow' : ''?>">

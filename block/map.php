@@ -15,10 +15,12 @@
 		<path d="M112 96 330 68 520 124 500 288 318 316 124 286z" fill-opacity=".09" stroke="#0c8f59" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 5"/>
 		<path d="M204 140 330 128 414 164 398 246 306 262 208 236z" fill-opacity=".14" stroke="#0c8f59" stroke-width="1.5"/>
 	</g>
-	<path class="map_r" d="M281 196 390 209 384 300 418 303" fill="none" stroke="#0a7a4c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+	<path d="M281 196 390 209 384 300 418 303" fill="none" stroke="#0a7a4c" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+	<path class="map_r" pathLength="1" d="M281 196 390 209 384 300 418 303" fill="none" stroke="#0a7a4c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 	<g><circle cx="281" cy="196" r="13" fill="#fff"/><circle cx="281" cy="196" r="8" fill="#1c1f1d"/></g>
-	<g><circle cx="387" cy="256" r="17" fill="#0c8f59" stroke="#fff" stroke-width="4"/><path d="m381 256 4 4 8-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
 	<g><path d="M418 304c-12-15-18-23-18-32a18 18 0 0 1 36 0c0 9-6 17-18 32z" fill="#1c1f1d"/><circle cx="418" cy="272" r="6" fill="#fff"/></g>
+	<!-- курьер: басты бетте скроллмен маршрут бойымен жүреді (site.js) -->
+	<g class="map_c" transform="translate(387 256)"><circle r="17" fill="#0c8f59" stroke="#fff" stroke-width="4"/><path d="m-6 0 4 4 8-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
 	<? if ($map_z): ?>
 	<g class="map_t"><g transform="translate(264 150)"><rect width="62" height="24" rx="7"/><text x="31" y="16.500">500 ₸</text></g><g transform="translate(140 252)"><rect width="62" height="24" rx="7"/><text x="31" y="16.500">700 ₸</text></g><g transform="translate(44 306)"><rect width="70" height="24" rx="7"/><text x="35" y="16.500">1 000 ₸</text></g></g>
 	<? endif ?>

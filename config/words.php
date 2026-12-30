@@ -730,4 +730,9 @@ return [
 	'Касса, кухня, курьер және есеп бір жүйеде. Тапсырыс жоғалмайды, кешке ақша өзі есептеледі.' => ['Касса, кухня, курьер и отчёты в одной системе. Заказы не теряются, вечером деньги посчитаны сами.', 'Till, kitchen, courier and reports in one system. No order gets lost, and the evening cash count is done for you.', 'Kassa, oshxona, kuryer va hisobot bitta tizimda. Buyurtma yoʻqolmaydi, kechqurun pul oʻzi hisoblanadi.', 'Касса, ашкана, курьер жана отчет бир системада. Заказ жоголбойт, кечинде акча өзү эсептелет.'],
 	'Кухняға жіберілді' => ['Отправлен на кухню', 'Sent to kitchen', 'Oshxonaga yuborildi', 'Ашканага жөнөтүлдү'],
 	'Капучино' => ['Капучино', 'Cappuccino', 'Kapuchino', 'Капучино'],
+	'Видеоны көру' => ['Смотреть видео', 'Watch the video', 'Videoni koʻrish', 'Видеону көрүү'],
+	'BERIK POS туралы видео' => ['Видео о BERIK POS', 'Video about BERIK POS', 'BERIK POS haqida video', 'BERIK POS жөнүндө видео'],
+	'Ойнату не тоқтату' => ['Воспроизвести или остановить', 'Play or pause', 'Ijro etish yoki toʻxtatish', 'Ойнотуу же токтотуу'],
+	'Дыбыс' => ['Звук', 'Sound', 'Ovoz', 'Үн'],
+	'Жабу' => ['Закрыть', 'Close', 'Yopish', 'Жабуу'],
 ];

@@ -1,7 +1,6 @@
 <?
 	// Басты беттің сахнасы: №248 тапсырысы бес экраннан өтеді (касса → кухня → раздача → курьер → есеп).
-	// Касса экраны hero фотосында көрініп тұр, сондықтан сахна кухнядан басталады.
-	// Қадам аты, уақыты және түсіндірмесі $flow-да, экрандары төменде. Ауысуы site.js-те.
+	// Қадам аты, уақыты және түсіндірмесі $flow-да, экрандары төменде. Скроллмен ауысуы site.js-те.
 	$flow = [
 		['19:02', w('Касса'), w('Кассир не оператор тапсырысты қабылдайды, чек басылады. Жеткізу аймағы таңдалса, ақысы өзі қосылады.')],
 		['19:03', w('Кухня'), w('Аспаздың экранына кезекпен түседі: қай тапсырыс неше минут күтіп тұрғаны көрінеді.')],
@@ -14,11 +13,11 @@
 ?>
 <div class="stage" id="stage">
 	<div class="st_tabs" role="tablist" aria-label="<?=we('Бір тапсырыстың жолы')?>">
-		<? foreach ($flow as $i => $f): ?><button type="button" role="tab" id="stT<?=$i?>" aria-controls="stP<?=$i?>" aria-selected="<?=$i == 1 ? 'true' : 'false'?>"<?=$i == 1 ? '' : ' tabindex="-1"'?><?=$i ? '' : ' class="past"'?>><em><?=$f[0]?></em><i></i><b><?=e($f[1])?></b></button><? endforeach ?>
+		<? foreach ($flow as $i => $f): ?><button type="button" role="tab" id="stT<?=$i?>" aria-controls="stP<?=$i?>" aria-selected="<?=$i ? 'false' : 'true'?>"<?=$i ? ' tabindex="-1"' : ''?>><em><?=$f[0]?></em><i></i><b><?=e($f[1])?></b></button><? endforeach ?>
 	</div>
 	<div class="st_panes">
 		<!-- Касса -->
-		<div class="st_p" role="tabpanel" id="stP0" aria-labelledby="stT0">
+		<div class="st_p on" role="tabpanel" id="stP0" aria-labelledby="stT0">
 			<p class="st_cap"><?=e($flow[0][2])?></p>
 			<div class="scr" aria-hidden="true">
 				<div class="scr_b"><span><img src="/assets/img/logo/berik-icon.svg" alt="" width="18" height="18"><?=we('Касса')?>-1</span><span><i class="dot"></i><?=we('Ауысым ашық')?></span></div>
@@ -40,7 +39,7 @@
 			</div>
 		</div>
 		<!-- Кухня -->
-		<div class="st_p on" role="tabpanel" id="stP1" aria-labelledby="stT1">
+		<div class="st_p" role="tabpanel" id="stP1" aria-labelledby="stT1">
 			<p class="st_cap"><?=e($flow[1][2])?></p>
 			<div class="scr" aria-hidden="true">
 				<div class="scr_b"><span><img src="/assets/img/logo/berik-icon.svg" alt="" width="18" height="18"><?=we('Кухня')?></span><span>19:03</span></div>
