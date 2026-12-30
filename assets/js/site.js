@@ -165,7 +165,14 @@
 		window.addEventListener('load', fit);
 		if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
 		// Биіктік қосылғандықтан, #price сияқты сілтемемен келгенде орнын түзейміз
-		if (location.hash.length > 1) window.addEventListener('load', function () { var t = d.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'auto' }); });
+		// (шрифт пен суреттер жүктелгенде де, адам өзі айналдырғанша)
+		if (location.hash.length > 1) (function () {
+			var t = d.getElementById(location.hash.slice(1)), own = false;
+			if (!t) return;
+			['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, function () { own = true; }, { passive: true, once: true }); });
+			var fix = function () { if (!own) t.scrollIntoView({ behavior: 'instant' }); };
+			window.addEventListener('load', function () { fix(); [150, 500, 1000].forEach(function (m) { setTimeout(fix, m); }); });
+		})();
 		stg.addEventListener('pointerdown', function () { if (!pin) stop(); });
 		if ('IntersectionObserver' in window && !reduce) {
 			var sio = new IntersectionObserver(function (es) {
