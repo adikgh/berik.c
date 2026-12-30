@@ -16,6 +16,7 @@
 		'fb_pixel' => '',                   // Meta Pixel ID (Events Manager → Data sources), мысалы 1234567890123456
 		'ym'       => '',                   // Яндекс Метрика счетчик нөмірі
 		'ga'       => '',                   // Google Analytics 4, мысалы G-XXXXXXXXXX
+		'snow'     => 'auto',               // қар: auto = 1 желтоқсаннан ақпан соңына дейін, on = әрқашан, off = жоқ
 	];
 
 	// Live (*.gprog.kz) пен локалдың сілтемелері
@@ -100,6 +101,20 @@
 		if (!is_file(ROOT.$f)) $f = '/assets/img/3d/'.$n.'.png';
 		if (!is_file(ROOT.$f)) return '';
 		return '<img class="o3d '.$cls.'" src="'.$f.'?v='.@filemtime(ROOT.$f).'" alt="'.e($alt).'" loading="lazy" decoding="async">';
+	}
+
+	// Қыс маусымы ма (block/head.php body-ге snow класын қояды, қарды site.js жаудырады)
+	$snow = $s['snow'] === 'on' || ($s['snow'] === 'auto' && in_array((int)date('n'), [12, 1, 2], true));
+
+	// Бұрыштағы видео: assets/video/intro_kz.mp4 (тілге сай) не ортақ intro.mp4. Файл жоқ болса, терезе шықпайды.
+	// Қосымша: intro.jpg = мұқаба, intro_prev.mp4 = бұрышта айналатын қысқа дыбыссыз нұсқа.
+	function intro_file($name, $ext) {
+		global $lang;
+		foreach ([$name.'_'.$lang, $name] as $n) {
+			$f = '/assets/video/'.$n.'.'.$ext;
+			if (is_file(ROOT.$f)) return $f.'?v='.filemtime(ROOT.$f);
+		}
+		return '';
 	}
 
 	// Иконкалар (inline SVG, жіңішке Light стилі): config/icons.php, [viewBox, path].

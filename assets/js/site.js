@@ -6,7 +6,7 @@
 	// Жарнама: оқиғаны Meta Pixel, Метрика, GA4-ке жібереді (қосылғандарына ғана)
 	function track(ev, p) {
 		try {
-			if (window.fbq) fbq('track', ev, p || {});
+			if (window.fbq) fbq(ev === 'OpenVideo' ? 'trackCustom' : 'track', ev, p || {});
 			if (window.ym && window.YM_ID) ym(window.YM_ID, 'reachGoal', ev);
 			if (window.gtag) gtag('event', ev);
 		} catch (e) {}
@@ -91,37 +91,151 @@
 		requestAnimationFrame(f);
 	}
 
-	// Басты сахна: №248 бес экраннан өтеді. Көрінгенде бір рет өзі ойнайды, басса не меңзер кірсе тоқтайды.
-	var stg = d.getElementById('stage');
-	if (stg) {
-		var tabs = [].slice.call(stg.querySelectorAll('[role=tab]')), pans = [].slice.call(stg.querySelectorAll('.st_p')), first = 1, cur = first, timer = null;
+	// Басты сахна: №248 бес экраннан өтеді. Сахна экранда тұрады, скролл экрандарды кезекпен ауыстырады.
+	// Экранға сыймайтын аласа терезеде бекітілмейді: онда көрінгенде бір рет өзі ойнайды, басса ауысады.
+	var stg = d.getElementById('stage'), way = d.getElementById('way');
+	if (stg && way) {
+		var tabs = [].slice.call(stg.querySelectorAll('[role=tab]')), pans = [].slice.call(stg.querySelectorAll('.st_p')), N = tabs.length, cur = 0, timer = null;
+		var inn = way.querySelector('.way_in'), pin = null, scrs = [].slice.call(stg.querySelectorAll('.scr'));
+		var mr = stg.querySelector('.map_r'), mc = stg.querySelector('.map_c'), mlen = mr && mr.getTotalLength ? mr.getTotalLength() : 0;
 		var show = function (i) {
+			if (i === cur) return;
 			cur = i;
 			tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; t.classList.toggle('past', j < i); });
 			pans.forEach(function (p, j) { p.classList.toggle('on', j === i); });
 			var bar = tabs[0].parentNode, t = tabs[i];
 			if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
 		};
+		// Курьер маршрут бойымен: k = 0 кафе, 1 клиент
+		var ride = function (k) {
+			if (!mlen || !mc) return;
+			var pt = mr.getPointAtLength(mlen * k);
+			mc.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
+			mr.style.strokeDasharray = '1 1'; mr.style.strokeDashoffset = (1 - k).toFixed(3);
+		};
+		var smallH = function () {
+			var x = d.createElement('div'); x.style.cssText = 'position:absolute;visibility:hidden;height:100vh;height:100svh';
+			d.body.appendChild(x); var h = x.offsetHeight; x.remove(); return h || window.innerHeight;
+		};
+		var step = function () {
+			if (!pin) return;
+			var y = pin.top - way.getBoundingClientRect().top, on = y > -8 && y < pin.run + 8;
+			d.body.classList.toggle('way_on', on);
+			if (hd) hd.classList.toggle('up', on && pin.up);
+			var k = Math.max(0, Math.min(0.9999, y / pin.run)) * N, i = Math.floor(k);
+			show(i);
+			tabs.forEach(function (t, j) { t.style.setProperty('--f', j < i ? 1 : j > i ? 0 : (k - i).toFixed(3)); });
+			if (i === 3) ride(Math.min(1, (k - i) * 1.25));
+		};
+		var fit = function () {
+			var vh = smallH();
+			way.classList.add('pin'); stg.style.setProperty('--z', 1); inn.style.top = '';
+			var h = stg.offsetHeight, sc = scrs[0].offsetHeight, up = false, z = 1, free = vh - 88 - 16;
+			if (h > free) { up = true; free = vh - 24; }
+			if (h > free) { z = Math.floor((free - (h - sc)) / sc * 100) / 100; if (z >= 0.76) { stg.style.setProperty('--z', z); h = stg.offsetHeight; } }
+			if (z < 0.76 || h > free + 4) {
+				pin = null; way.classList.remove('pin'); way.style.height = ''; stg.style.removeProperty('--z');
+				d.body.classList.remove('way_on'); if (hd) hd.classList.remove('up');
+				tabs.forEach(function (t) { t.style.removeProperty('--f'); });
+				return;
+			}
+			var top = Math.round(up ? (vh - h) / 2 : 88 + (vh - 88 - h) / 2);
+			pin = { top: top, run: Math.round(vh * 0.45) * N, up: up };
+			inn.style.top = top + 'px'; way.style.height = h + pin.run + 'px';
+			step();
+		};
 		var stop = function () { clearInterval(timer); timer = null; stg.setAttribute('data-stop', '1'); };
+		var go = function (i) {
+			if (!pin) { stop(); show(i); return; }
+			window.scrollTo({ top: window.scrollY + way.getBoundingClientRect().top - pin.top + (i + 0.15) * pin.run / N, behavior: reduce ? 'auto' : 'smooth' });
+		};
 		tabs.forEach(function (t, i) {
-			t.addEventListener('click', function () { stop(); show(i); });
+			t.addEventListener('click', function () { go(i); });
 			t.addEventListener('keydown', function (e) {
 				var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
-				if (n < 0 || n >= tabs.length) return;
-				e.preventDefault(); stop(); show(n); tabs[n].focus();
+				if (n < 0 || n >= N) return;
+				e.preventDefault(); go(n); tabs[n].focus({ preventScroll: true });
 			});
 		});
-		stg.addEventListener('pointerenter', stop);
-		stg.addEventListener('focusin', stop);
+		fit();
+		// Телефонда мекенжай жолағы жиналғанда биіктік қана өзгереді, svh өзгермейді: қайта есептеуге әсер етпейді
+		var lw = window.innerWidth, lh = smallH();
+		window.addEventListener('resize', function () { var h = smallH(); if (window.innerWidth === lw && h === lh) return; lw = window.innerWidth; lh = h; fit(); });
+		window.addEventListener('scroll', step, { passive: true });
+		window.addEventListener('load', fit);
+		if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+		// Биіктік қосылғандықтан, #price сияқты сілтемемен келгенде орнын түзейміз
+		if (location.hash.length > 1) window.addEventListener('load', function () { var t = d.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'auto' }); });
+		stg.addEventListener('pointerdown', function () { if (!pin) stop(); });
 		if ('IntersectionObserver' in window && !reduce) {
 			var sio = new IntersectionObserver(function (es) {
-				if (!es[0].isIntersecting || timer || stg.getAttribute('data-stop')) return;
-				sio.disconnect();
-				timer = setInterval(function () { if (cur < tabs.length - 1) show(cur + 1); else { stop(); show(first); } }, 4000);
+				if (pin || !es[0].isIntersecting || timer || stg.getAttribute('data-stop')) return;
+				timer = setInterval(function () { if (pin) return stop(); if (cur < N - 1) show(cur + 1); else { stop(); show(0); } }, 4000);
 			}, { threshold: 0.35 });
 			sio.observe(stg);
 		}
 	}
+
+	// Қыс: беттің үстінен баяу жауатын қар. Маусымы config.php-та (snow).
+	if (d.body.classList.contains('snow') && !reduce && !d.body.classList.contains('pg_signup')) (function () {
+		var c = d.createElement('canvas'), x = c.getContext('2d'), W, H, P = [], last = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+		if (!x) return;
+		c.className = 'snow_c'; c.setAttribute('aria-hidden', 'true'); d.body.appendChild(c);
+		// Екі түрлі ұшқын: жұмсақ нүкте және алты қырлы қар
+		var star = d.createElement('canvas'), sx = star.getContext('2d'); star.width = star.height = 48;
+		sx.translate(24, 24); sx.strokeStyle = '#a9c3d2'; sx.lineWidth = 3; sx.lineCap = 'round'; sx.beginPath();
+		for (var a = 0; a < 6; a++) { sx.moveTo(0, 0); sx.lineTo(0, -20); sx.moveTo(-6, -17); sx.lineTo(0, -11); sx.lineTo(6, -17); sx.rotate(Math.PI / 3); }
+		sx.stroke();
+		var mk = function (top) { var z = Math.random(); return { x: Math.random() * W, y: top ? -12 : Math.random() * H, z: z, r: 1.4 + z * 2.8, v: 18 + z * 34, w: Math.random() * 6.3, s: z > 0.72, t: Math.random() * 6.3 }; };
+		var size = function () {
+			var w = window.innerWidth, h = window.innerHeight;
+			if (w === W && Math.abs(h - H) < 120) return;
+			W = w; H = h; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+			var n = Math.round(Math.min(80, Math.max(26, W * H / 16000)));
+			while (P.length < n) P.push(mk(false)); P.length = n;
+		};
+		size(); window.addEventListener('resize', size);
+		var draw = function (t) {
+			requestAnimationFrame(draw);
+			if (t - last < 24) return;
+			var dt = Math.min(0.06, (t - last) / 1000); last = t;
+			x.clearRect(0, 0, W, H);
+			P.forEach(function (p, i) {
+				p.y += p.v * dt; p.w += dt; p.t += dt * 0.6; p.x += Math.sin(p.w) * 12 * dt;
+				if (p.y > H + 12) p = P[i] = mk(true);
+				x.globalAlpha = 0.45 + p.z * 0.45;
+				if (p.s) { var r = p.r * 2; x.save(); x.translate(p.x, p.y); x.rotate(p.t); x.drawImage(star, -r, -r, r * 2, r * 2); x.restore(); }
+				else { x.fillStyle = '#bfd3df'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.3); x.fill(); }
+			});
+		};
+		requestAnimationFrame(draw);
+	})();
+
+	// Бұрыштағы видео: дыбыссыз айналады, басса рилс форматында дыбысымен ашылады
+	var vb = d.getElementById('vb'), vd = d.getElementById('vd');
+	if (vb && vd && vd.showModal) (function () {
+		var off = false; try { off = sessionStorage.getItem('vb_off'); } catch (e) {}
+		var sv = vb.querySelector('video'), v = vd.querySelector('video'), bar = vd.querySelector('.vd_l i'), mb = vd.querySelector('.vd_m');
+		var save = navigator.connection && navigator.connection.saveData;
+		var play = function (el) { var p = el.play(); if (p && p.catch) p.catch(function () {}); };
+		if (off) return;
+		var open = function () { setTimeout(function () { vb.hidden = false; d.body.classList.add('has_vb'); if (!save) { sv.src = sv.getAttribute('data-src'); if (!reduce) play(sv); else sv.preload = 'metadata'; } }, 1200); };
+		if (d.readyState === 'complete') open(); else window.addEventListener('load', open);
+		vb.querySelector('.vb_o').addEventListener('click', function () {
+			if (!v.src) v.src = v.getAttribute('data-src');
+			sv.pause(); vd.showModal(); d.body.style.overflow = 'hidden'; v.currentTime = 0; v.muted = false; play(v); track('OpenVideo');
+		});
+		vb.querySelector('.vb_x').addEventListener('click', function () { sv.pause(); vb.hidden = true; d.body.classList.remove('has_vb'); try { sessionStorage.setItem('vb_off', '1'); } catch (e) {} });
+		var tog = function () { if (v.paused) play(v); else v.pause(); };
+		v.addEventListener('click', tog); vd.querySelector('.vd_p').addEventListener('click', tog);
+		['play', 'pause', 'ended'].forEach(function (n) { v.addEventListener(n, function () { vd.classList.toggle('paused', v.paused); }); });
+		v.addEventListener('timeupdate', function () { if (v.duration) bar.style.transform = 'scaleX(' + v.currentTime / v.duration + ')'; });
+		mb.addEventListener('click', function () { v.muted = !v.muted; });
+		v.addEventListener('volumechange', function () { mb.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); });
+		vd.querySelector('.vd_x').addEventListener('click', function () { vd.close(); });
+		vd.addEventListener('click', function (e) { if (e.target === vd) vd.close(); });
+		vd.addEventListener('close', function () { v.pause(); d.body.style.overflow = ''; if (!save && !reduce) play(sv); });
+	})();
 
 	// Тарифтер: мерзім таңдалса, сыйлық аймен бірге айына қанша шығатынын есептейді
 	var pl = d.getElementById('plans');

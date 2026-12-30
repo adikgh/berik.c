@@ -39,7 +39,8 @@
 			<p><?=we('Бес экран бір-бірімен байланысқан, бәрі өзі жаңарады')?></p>
 		</div>
 	</div>
-	<div class="wrap wrap_w rv"><? include ROOT.'/block/stage.php' ?></div>
+	<!-- .way биіктігін site.js береді: сахна экранда тұрады, скролл бес экранды ауыстырады -->
+	<div class="way" id="way"><div class="wrap wrap_w way_in"><? include ROOT.'/block/stage.php' ?></div></div>
 </section>
 
 <!-- Бұрын / қазір -->
