@@ -549,28 +549,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- бұрыштағы видео (сол жақта, WhatsApp оң жақта) ---------- */
 .vb { position: fixed; left: 20px; bottom: 20px; z-index: 40; animation: rise .5s var(--ease); }
 .vb[hidden] { display: none; }
-.vb_o { position: relative; display: block; width: 104px; height: 148px; padding: 0; border: 3px solid #fff; border-radius: 22px; background: var(--deep); overflow: hidden; cursor: pointer; box-shadow: 0 16px 32px -12px rgba(28,31,29,.5); transition: transform .2s var(--ease); }
+.vb_o { position: relative; display: block; width: 116px; height: 116px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--deep); cursor: pointer; box-shadow: 0 16px 32px -12px rgba(28,31,29,.5); transition: transform .2s var(--ease); }
 .vb_o:hover { transform: translateY(-3px); }
-.vb_o video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vb_o i { position: absolute; left: 50%; bottom: 10px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: var(--g); color: #fff; display: flex; align-items: center; justify-content: center; }
-.vb_x { position: absolute; right: -10px; top: -10px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--t1); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(28,31,29,.25); }
+.vb_o video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+.vb_o i { position: absolute; right: -4px; bottom: -2px; width: 38px; height: 38px; border: 3px solid #fff; border-radius: 50%; background: var(--g); color: #fff; display: flex; align-items: center; justify-content: center; }
+.vb_x { position: absolute; right: -4px; top: -4px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--t1); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(28,31,29,.25); }
 .vb_x::after { content: ''; position: absolute; inset: -8px; } .vb_x .ic { width: 14px; height: 14px; }
 .vd { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
 .vd[open] { display: flex; align-items: center; justify-content: center; }
 .vd::backdrop { background: rgba(14,28,21,.78); }
-.vd_in { position: relative; height: min(92vh, 860px); height: min(92dvh, 860px); aspect-ratio: 9 / 16; max-width: 100vw; border-radius: 24px; background: #000; overflow: hidden; }
-.vd_in > video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
-.vd_l { position: absolute; left: 16px; right: 16px; top: 12px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
+.vd_in { position: relative; height: min(92vh, 860px); height: min(92dvh, 860px); aspect-ratio: 9 / 16; max-width: 100vw; border-radius: 24px; background: #000; }
+.vd_in > video { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: inherit; cursor: pointer; }
+.vd_l { position: absolute; left: 16px; right: 16px; top: 12px; height: 3px; border-radius: 2px; background: rgba(28,31,29,.35); overflow: hidden; }
 .vd_l i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 0; }
 .vd_x, .vd_m, .vd_p { position: absolute; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(14,20,17,.5); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.vd_x { right: 12px; top: 28px; } .vd_m { left: 12px; top: 28px; }
+/* басқару батырмалары видеоның жазуын жаппас үшін сыртында */
+.vd_x { right: -60px; top: 0; } .vd_m { right: -60px; top: 56px; }
 .vd_m[aria-pressed=true] .ic:last-child, .vd_m[aria-pressed=false] .ic:first-child { display: none; }
 .vd_p { left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); } .vd_p .ic { width: 30px; height: 30px; }
 .vd.paused .vd_p, .vd_p:focus-visible { opacity: 1; pointer-events: auto; }
 .vd_b { position: absolute; left: 16px; right: 16px; bottom: 20px; }
 @media (max-width: 600px) {
-	.vb { left: 16px; bottom: 16px; } .vb_o { width: 80px; height: 114px; border-radius: 18px; } .vb_o i { width: 30px; height: 30px; margin-left: -15px; bottom: 8px; }
-	.vd_in { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; border-radius: 0; } .vd_b { bottom: calc(20px + env(safe-area-inset-bottom)); }
+	.vb { left: 16px; bottom: 16px; } .vb_o { width: 92px; height: 92px; } .vb_o i { width: 32px; height: 32px; } .vb_o i .ic { width: 14px; height: 14px; }
+	.vd_in { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; border-radius: 0; } .vd_l { top: 6px; } .vd_x, .vd_m { width: 40px; height: 40px; top: 14px; } .vd_x { right: 12px; } .vd_m { right: auto; left: 12px; } .vd_b { bottom: calc(20px + env(safe-area-inset-bottom)); }
 	/* сахна бекітілгенде батырмалар оның мазмұнын жаппайды */
 	.wa_fab, .vb { transition: opacity .2s var(--ease), visibility .2s, background-color .2s var(--ease), transform .15s var(--ease); } .way_on .wa_fab, .way_on .vb { opacity: 0; visibility: hidden; }
 }
